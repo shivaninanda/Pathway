@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pathway — AI Recruiting & Well-Being Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cr:#990000;--cr2:#CC0000;--cr3:#6B0000;--cr4:#FFE4E4;
+  --cream:#F5F0E8;--cream2:#EDE4D5;--cream3:#FAF7F2;
+  --white:#FFFFFF;--bg:#F8F5F1;
+  --dark:#111111;--text:#2A2A2A;--muted:#6B6B6B;--subtle:#9E9E9E;
+  --border:#E2D9CE;--border2:#D4C9BC;
+  --green:#166534;--green-bg:#DCFCE7;
+  --blue:#1E40AF;--blue-bg:#DBEAFE;
+  --amber:#92400E;--amber-bg:#FEF3C7;
+  --purple:#5B21B6;--purple-bg:#EDE9FE;
+  --r:10px;--r2:16px;--r3:24px;
+  --shadow:0 2px 12px rgba(0,0,0,0.08);
+  --shadow2:0 8px 40px rgba(0,0,0,0.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.6;overflow-x:hidden}
+button{cursor:pointer;font-family:inherit}
+input,select,textarea{font-family:inherit}
+a{text-decoration:none;color:inherit}
+img{display:block}
+
+/* ═══ SCREENS ═══ */
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* ═══ LANDING ═══ */
+#screen-landing{background:var(--dark);position:relative;overflow:hidden}
+.landing-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 30%,#3D0000 0%,transparent 70%),radial-gradient(ellipse 60% 80% at 10% 80%,#1A0000 0%,transparent 60%);pointer-events:none}
+.landing-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(153,0,0,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(153,0,0,0.06) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+
+.landing-nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:24px 60px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.land-logo{font-family:'Playfair Display',serif;font-size:24px;color:#fff;letter-spacing:2px}
+.land-logo span{color:var(--cream);font-style:italic}
+.land-nav-links{display:flex;gap:32px;align-items:center}
+.land-nav-links a{color:rgba(255,255,255,0.55);font-size:13px;transition:color 0.2s}
+.land-nav-links a:hover{color:#fff}
+.land-sign-in{background:var(--cr);color:#fff;padding:9px 22px;border-radius:6px;font-size:13px;font-weight:500;border:none;cursor:pointer;transition:background 0.2s}
+.land-sign-in:hover{background:var(--cr2)}
+
+.landing-hero{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px 60px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(153,0,0,0.2);border:1px solid rgba(153,0,0,0.4);border-radius:20px;padding:6px 16px;font-size:11px;letter-spacing:2px;color:var(--cream);text-transform:uppercase;margin-bottom:32px}
+.hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:var(--cr2);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(52px,8vw,88px);color:#fff;line-height:1.05;letter-spacing:-1px;margin-bottom:24px}
+.hero-h1 em{color:var(--cream);font-style:italic}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.55);max-width:580px;line-height:1.7;margin-bottom:48px}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-google{display:flex;align-items:center;gap:10px;background:#fff;color:#333;padding:13px 24px;border-radius:8px;font-size:14px;font-weight:500;border:none;cursor:pointer;transition:box-shadow 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.btn-google:hover{box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.google-icon{width:20px;height:20px}
+.btn-demo{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:#fff;padding:13px 24px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-demo:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.3)}
+
+.landing-stats{position:relative;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,0.06);padding:0 60px}
+.land-stat{padding:28px 24px;border-right:1px solid rgba(255,255,255,0.06);text-align:center}
+.land-stat:last-child{border-right:none}
+.land-stat-n{font-family:'Playfair Display',serif;font-size:36px;color:var(--cream);display:block;margin-bottom:4px}
+.land-stat-l{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px}
+
+/* ═══ GOOGLE AUTH MODAL ═══ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.google-modal{background:#fff;border-radius:20px;width:420px;max-width:95vw;padding:40px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.3)}
+.gm-logo{font-family:'Playfair Display',serif;font-size:28px;color:var(--cr);letter-spacing:2px;margin-bottom:8px}
+.gm-title{font-size:18px;font-weight:600;color:var(--dark);margin-bottom:6px}
+.gm-sub{font-size:13px;color:var(--muted);margin-bottom:28px}
+.gm-accounts{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.gm-account{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.15s;text-align:left}
+.gm-account:hover{border-color:var(--cr);background:#FFF8F8}
+.gm-avatar{width:38px;height:38px;border-radius:50%;background:var(--cr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex-shrink:0}
+.gm-name{font-weight:500;font-size:14px}
+.gm-email{font-size:12px;color:var(--muted)}
+.gm-divider{font-size:11px;color:var(--subtle);margin:4px 0}
+.gm-other{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1.5px dashed var(--border);border-radius:10px;cursor:pointer;font-size:13px;color:var(--muted);transition:all 0.15s}
+.gm-other:hover{border-color:var(--cr2);color:var(--cr)}
+
+/* ═══ ONBOARDING ═══ */
+#screen-onboarding{background:var(--bg)}
+.onboard-wrap{max-width:720px;margin:0 auto;padding:40px 24px}
+.onboard-header{text-align:center;margin-bottom:48px}
+.onboard-logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--cr);letter-spacing:2px;margin-bottom:32px}
+.onboard-step-pills{display:flex;justify-content:center;gap:8px;margin-bottom:32px}
+.step-pill{width:32px;height:4px;border-radius:2px;background:var(--border);transition:background 0.3s}
+.step-pill.done{background:var(--cr)}
+.onboard-h{font-family:'Playfair Display',serif;font-size:32px;color:var(--dark);margin-bottom:10px}
+.onboard-sub{font-size:15px;color:var(--muted)}
+
+.ob-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:28px;margin-bottom:16px}
+.ob-field{margin-bottom:20px}
+.ob-label{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0.5px;text-transform:uppercase;display:block;margin-bottom:8px}
+.ob-input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--dark);background:var(--white);outline:none;transition:border-color 0.2s}
+.ob-input:focus{border-color:var(--cr)}
+.ob-select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;color:var(--dark);background:var(--white);outline:none;appearance:none}
+.ob-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* CAREER PATH CARDS */
+.career-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.career-card{border:2px solid var(--border);border-radius:var(--r2);padding:18px;cursor:pointer;transition:all 0.2s;background:var(--white);text-align:left}
+.career-card:hover{border-color:var(--cr2);transform:translateY(-2px)}
+.career-card.sel{border-color:var(--cr);background:#FFF5F5}
+.career-card .cc-icon{font-size:28px;margin-bottom:10px}
+.career-card .cc-name{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:4px}
+.career-card .cc-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.career-card.sel .cc-name{color:var(--cr)}
+
+/* TIMELINE PREVIEW */
+.timeline-preview{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.tp-header{background:var(--cr);padding:16px 20px;color:#fff;font-size:14px;font-weight:600}
+.tp-item{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--border)}
+.tp-item:last-child{border-bottom:none}
+.tp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.tp-dot.past{background:var(--cr);opacity:0.4}
+.tp-dot.now{background:var(--cr);box-shadow:0 0 0 3px rgba(153,0,0,0.2)}
+.tp-dot.future{border:2px solid var(--border);background:transparent}
+.tp-label{font-size:13px;flex:1}
+.tp-date{font-size:11px;color:var(--muted)}
+.tp-tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600}
+
+.ob-btn{width:100%;background:var(--cr);color:#fff;padding:14px;border-radius:8px;font-size:15px;font-weight:600;border:none;cursor:pointer;transition:background 0.2s;margin-top:8px}
+.ob-btn:hover{background:var(--cr2)}
+.ob-btn-back{width:100%;background:transparent;color:var(--muted);padding:12px;border-radius:8px;font-size:14px;border:1px solid var(--border);cursor:pointer;margin-top:8px;transition:all 0.15s}
+.ob-btn-back:hover{border-color:var(--cr);color:var(--cr)}
+
+/* ═══ APP SHELL ═══ */
+#screen-app{flex-direction:row}
+.app-sidebar{width:230px;background:var(--cr3);display:flex;flex-direction:column;flex-shrink:0;height:100vh;position:sticky;top:0;overflow-y:auto}
+.app-main{flex:1;display:flex;flex-direction:column;min-height:100vh;background:var(--bg)}
+.app-topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 28px;height:58px;display:flex;align-items:center;gap:14px;flex-shrink:0;position:sticky;top:0;z-index:50}
+.app-content{flex:1;padding:24px 28px;overflow-y:auto}
+
+/* SIDEBAR */
+.sb-top{padding:20px 16px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.sb-logo{font-family:'Playfair Display',serif;font-size:20px;color:#fff;letter-spacing:2px}
+.sb-logo small{display:block;font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:3px;margin-top:1px}
+.sb-user{display:flex;align-items:center;gap:10px;margin-top:14px}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:var(--cream);color:var(--cr);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-uname{font-size:12px;color:rgba(255,255,255,0.8);line-height:1.3}
+.sb-uemail{font-size:10px;color:rgba(255,255,255,0.4)}
+.sb-path-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(245,240,232,0.12);border:1px solid rgba(245,240,232,0.2);border-radius:4px;padding:3px 8px;font-size:10px;color:var(--cream);margin-top:8px;letter-spacing:0.5px}
+
+.sb-nav{padding:12px 0;flex:1}
+.sb-section{padding:8px 16px 2px;font-size:9px;letter-spacing:2.5px;color:rgba(255,255,255,0.3);font-weight:600}
+.sb-item{display:flex;align-items:center;gap:10px;padding:10px 16px;color:rgba(255,255,255,0.6);cursor:pointer;transition:all 0.15s;font-size:13px;border-left:3px solid transparent;position:relative}
+.sb-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.9)}
+.sb-item.active{background:rgba(255,255,255,0.1);color:#fff;border-left-color:var(--cream)}
+.sb-item .sb-icon{width:16px;text-align:center;font-size:14px;flex-shrink:0}
+.sb-badge{margin-left:auto;background:var(--cr2);color:#fff;font-size:9px;padding:2px 6px;border-radius:8px;font-weight:700}
+.sb-bottom{padding:14px 16px;border-top:1px solid rgba(255,255,255,0.08)}
+.sb-sign-out{font-size:12px;color:rgba(255,255,255,0.35);cursor:pointer;transition:color 0.15s}
+.sb-sign-out:hover{color:rgba(255,255,255,0.7)}
+
+/* TOPBAR */
+.tb-title{font-size:16px;font-weight:600;color:var(--dark)}
+.tb-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.tb-notif{position:relative;padding:8px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--muted);font-size:16px;cursor:pointer;transition:all 0.15s}
+.tb-notif:hover{background:var(--cream);border-color:var(--border2)}
+.tb-dot{position:absolute;top:4px;right:4px;width:8px;height:8px;background:var(--cr2);border-radius:50%;border:2px solid #fff}
+.tb-user-btn{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;transition:all 0.15s}
+.tb-user-btn:hover{background:var(--cream);border-color:var(--border2)}
+.tb-avatar{width:26px;height:26px;border-radius:50%;background:var(--cr);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:7px;font-size:13px;font-weight:500;border:none;cursor:pointer;transition:all 0.15s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--cr);color:#fff}
+.btn-primary:hover{background:var(--cr2)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.btn-outline:hover{border-color:var(--cr);color:var(--cr)}
+.btn-sm{padding:5px 12px;font-size:12px;border-radius:6px}
+.btn-ghost{background:transparent;border:none;color:var(--muted);padding:6px 10px}
+.btn-ghost:hover{color:var(--cr)}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.card-sm{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.card-title{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.card-title span{font-size:12px;font-weight:400;color:var(--muted)}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gap16{margin-bottom:16px}
+.gap20{margin-bottom:20px}
+
+/* STAT CARDS */
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px}
+.stat-num{font-family:'Playfair Display',serif;font-size:30px;color:var(--cr);line-height:1;display:block}
+.stat-lbl{font-size:11px;color:var(--muted);margin-top:4px;display:block}
+.stat-trend{font-size:11px;margin-top:3px;display:block}
+.trend-up{color:var(--green)}
+.trend-warn{color:var(--amber)}
+
+/* TAGS */
+.tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:5px;font-size:11px;font-weight:600}
+.t-green{background:var(--green-bg);color:var(--green)}
+.t-blue{background:var(--blue-bg);color:var(--blue)}
+.t-amber{background:var(--amber-bg);color:var(--amber)}
+.t-red{background:#FEE2E2;color:#991B1B}
+.t-gray{background:#F3F4F6;color:#374151}
+.t-purple{background:var(--purple-bg);color:var(--purple)}
+.t-cr{background:var(--cr4);color:var(--cr)}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;font-weight:600;color:var(--muted);text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);letter-spacing:0.5px;white-space:nowrap}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--bg)}
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);background:var(--white)}
+
+/* PROGRESS */
+.pbar{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.pfill{height:100%;border-radius:3px;transition:width 0.5s;background:var(--cr)}
+
+/* TIMELINE */
+.tl-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.tl-item:last-child{border-bottom:none}
+.tl-spine{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tl-dot2{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.tl-line{width:2px;flex:1;background:var(--border)}
+.tl-body{flex:1}
+.tl-body h4{font-size:13px;font-weight:500;color:var(--dark)}
+.tl-body p{font-size:12px;color:var(--muted);margin-top:2px}
+.tl-right{flex-shrink:0;text-align:right}
+.tl-date-txt{font-size:11px;color:var(--muted)}
+
+/* FORM */
+.form-row{margin-bottom:14px}
+.form-lbl{font-size:11px;font-weight:600;color:var(--muted);display:block;margin-bottom:5px;letter-spacing:0.3px}
+.form-inp{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;color:var(--dark);background:var(--white);outline:none;transition:border-color 0.15s}
+.form-inp:focus{border-color:var(--cr)}
+.form-sel{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;color:var(--dark);background:var(--white);outline:none}
+textarea.form-inp{resize:vertical;min-height:80px}
+.form-r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--white);border-radius:16px;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow2)}
+.modal-head{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:16px;font-weight:600}
+.modal-close{background:none;border:none;font-size:22px;color:var(--muted);cursor:pointer;line-height:1;padding:0 2px}
+.modal-body{padding:20px 24px}
+.modal-foot{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:18px}
+.tab-btn{padding:10px 18px;font-size:13px;font-weight:500;color:var(--muted);border:none;background:transparent;cursor:pointer;border-bottom:2.5px solid transparent;transition:all 0.15s;margin-bottom:-1px}
+.tab-btn.active{color:var(--cr);border-bottom-color:var(--cr)}
+.tab-btn:hover{color:var(--dark)}
+
+/* PILL TOGGLE */
+.pill-toggle{display:flex;background:var(--cream);border-radius:8px;padding:3px;gap:2px}
+.pt-opt{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;color:var(--muted);transition:all 0.15s;border:none;background:transparent}
+.pt-opt.active{background:#fff;color:var(--cr);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+
+/* CHAT */
+.chat-area{display:flex;flex-direction:column;gap:12px;max-height:380px;overflow-y:auto;padding:4px 0 12px}
+.chat-msg{display:flex;gap:10px}
+.chat-msg.me{flex-direction:row-reverse}
+.chat-bubble{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.6;max-width:80%}
+.chat-msg.ai .chat-bubble{background:var(--cream);color:var(--dark);border-radius:4px 14px 14px 14px}
+.chat-msg.me .chat-bubble{background:var(--cr);color:#fff;border-radius:14px 4px 14px 14px}
+.chat-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.chat-msg.ai .chat-av{background:var(--cr);color:#fff}
+.chat-msg.me .chat-av{background:var(--cream);color:var(--cr)}
+.chat-input{display:flex;gap:8px;margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+.chat-input input{flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:20px;font-size:13px;outline:none;transition:border-color 0.15s}
+.chat-input input:focus{border-color:var(--cr)}
+.chat-send{background:var(--cr);color:#fff;border:none;border-radius:20px;padding:9px 18px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s}
+.chat-send:hover{background:var(--cr2)}
+
+/* MOOD */
+.mood-row{display:flex;gap:8px}
+.mood-btn{flex:1;padding:10px 4px;border:1.5px solid var(--border);border-radius:10px;background:var(--white);text-align:center;cursor:pointer;transition:all 0.15s;font-size:10px;color:var(--muted)}
+.mood-btn:hover{border-color:var(--cr);color:var(--cr)}
+.mood-btn.sel{border-color:var(--cr);background:#FFF5F5;color:var(--cr);font-weight:600}
+.mood-emoji{font-size:22px;display:block;margin-bottom:4px}
+
+/* INSIGHT BANNER */
+.insight-banner{background:linear-gradient(135deg,var(--cr3),var(--cr));border-radius:var(--r);padding:18px 20px;color:#fff;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start}
+.insight-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.insight-text h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.insight-text p{font-size:12px;opacity:0.85;line-height:1.5}
+
+/* SCORE RING */
+.score-ring{width:70px;height:70px;border-radius:50%;border:4px solid var(--cr);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;color:var(--cr);flex-shrink:0}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.empty-icon{font-size:36px;margin-bottom:10px}
+.empty p{font-size:13px}
+
+/* CONTACT CARD */
+.contact-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.contact-row:last-child{border-bottom:none}
+.contact-avatar{width:38px;height:38px;border-radius:50%;background:var(--cream2);color:var(--cr);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+
+/* KANBAN */
+.kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;min-width:700px}
+.kanban-col-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.kanban-col-head .count{font-size:11px;color:var(--muted);background:var(--border);border-radius:10px;padding:1px 7px}
+.kanban-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;cursor:pointer;transition:all 0.15s}
+.kanban-card:hover{border-color:var(--cr2);box-shadow:var(--shadow)}
+.kanban-card h4{font-size:12px;font-weight:600;margin-bottom:2px}
+.kanban-card p{font-size:11px;color:var(--muted)}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.3s ease both}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .career-grid{grid-template-columns:1fr 1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .kanban{grid-template-columns:repeat(3,1fr)}
+  .landing-stats{grid-template-columns:1fr 1fr}
+  .landing-nav{padding:18px 24px}
+  .landing-hero{padding:60px 24px 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 1: LANDING
+════════════════════════════════════════════ -->
+<div class="screen active" id="screen-landing">
+  <div class="landing-bg"></div>
+  <div class="landing-grid"></div>
+  <nav class="landing-nav">
+    <div class="land-logo">PATH<em style="font-style:italic">WAY</em></div>
+    <div class="land-nav-links">
+      <a href="#">How it works</a>
+      <a href="#">For universities</a>
+      <a href="#">About</a>
+      <button class="land-sign-in" onclick="openGoogleAuth()">Sign in</button>
+    </div>
+  </nav>
+  <div class="landing-hero">
+    <div class="hero-eyebrow"><span></span> AI-Native Recruiting Platform · Indiana University</div>
+    <h1 class="hero-h1">Your career<br>shouldn't depend on<br><em>who you know.</em></h1>
+    <p class="hero-sub">Pathway gives every student the recruiting intelligence, timelines, and support that used to only come from having the right network.</p>
+    <div class="hero-actions">
+      <button class="btn-google" onclick="openGoogleAuth()">
+        <svg class="google-icon" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continue with Google
+      </button>
+      <button class="btn-demo" onclick="quickDemo()">▶ See a demo</button>
+    </div>
+  </div>
+  <div class="landing-stats">
+    <div class="land-stat"><span class="land-stat-n">1:1K</span><span class="land-stat-l">Career advisor ratio at most universities</span></div>
+    <div class="land-stat"><span class="land-stat-n">6+</span><span class="land-stat-l">Tools students currently juggle manually</span></div>
+    <div class="land-stat"><span class="land-stat-n">40%</span><span class="land-stat-l">First-gen students report critical confusion</span></div>
+    <div class="land-stat"><span class="land-stat-n">2×</span><span class="land-stat-l">Application completion with Pathway</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     GOOGLE AUTH MODAL
+════════════════════════════════════════════ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="google-modal">
+    <div class="gm-logo">PATHWAY</div>
+    <div class="gm-title">Sign in to Pathway</div>
+    <div class="gm-sub">Choose your Google account to continue</div>
+    <div class="gm-accounts">
+      <div class="gm-account" onclick="signIn('Maya Edwards','maya.edwards@iu.edu','ME','Junior · Finance')">
+        <div class="gm-avatar">ME</div>
+        <div><div class="gm-name">Maya Edwards</div><div class="gm-email">maya.edwards@iu.edu</div></div>
+      </div>
+      <div class="gm-account" onclick="signIn('Jordan Park','j.park@indiana.edu','JP','Junior · Computer Science')">
+        <div class="gm-avatar" style="background:#1E40AF">JP</div>
+        <div><div class="gm-name">Jordan Park</div><div class="gm-email">j.park@indiana.edu</div></div>
+      </div>
+    </div>
+    <div class="gm-divider">or</div>
+    <div class="gm-other" onclick="signIn('You','your.email@iu.edu','YO','Student')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Use another account
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 2: ONBOARDING
+════════════════════════════════════════════ -->
+<div class="screen" id="screen-onboarding">
+  <div class="onboard-wrap">
+    <div class="onboard-header">
+      <div class="onboard-logo">PATHWAY</div>
+      <div class="onboard-step-pills" id="ob-pills">
+        <div class="step-pill done" id="pill-0"></div>
+        <div class="step-pill" id="pill-1"></div>
+        <div class="step-pill" id="pill-2"></div>
+        <div class="step-pill" id="pill-3"></div>
+      </div>
+      <h2 class="onboard-h" id="ob-title">Welcome to Pathway</h2>
+      <p class="onboard-sub" id="ob-sub">Let's personalize your experience in 4 quick steps</p>
+    </div>
+    <div id="ob-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 3: APP
+════════════════════════════════════════════ -->
+<div class="screen" id="screen-app">
+  <!-- SIDEBAR -->
+  <div class="app-sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">PATHWAY<small>RECRUITING AI</small></div>
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">ME</div>
+        <div><div class="sb-uname" id="sb-uname">Maya Edwards</div><div class="sb-uemail" id="sb-uemail">maya.edwards@iu.edu</div></div>
+      </div>
+      <div class="sb-path-badge" id="sb-path-badge">⚡ Investment Banking</div>
+    </div>
+    <div class="sb-nav">
+      <div class="sb-section">OVERVIEW</div>
+      <div class="sb-item active" data-page="dashboard"><span class="sb-icon">⊞</span>Dashboard</div>
+      <div class="sb-item" data-page="timeline"><span class="sb-icon">◷</span>My Timeline<span class="sb-badge">3</span></div>
+      <div class="sb-section">APPLICATIONS</div>
+      <div class="sb-item" data-page="jobs"><span class="sb-icon">📁</span>Job Tracker</div>
+      <div class="sb-item" data-page="resume"><span class="sb-icon">📄</span>Resume & Cover Letter</div>
+      <div class="sb-section">NETWORKING</div>
+      <div class="sb-item" data-page="network"><span class="sb-icon">◎</span>Coffee Chat Tracker</div>
+      <div class="sb-item" data-page="email"><span class="sb-icon">✉</span>Email Generator</div>
+      <div class="sb-section">INTERVIEW</div>
+      <div class="sb-item" data-page="interview"><span class="sb-icon">▷</span>Interview Prep</div>
+      <div class="sb-item" data-page="programs"><span class="sb-icon">★</span>Programs & Diversity</div>
+      <div class="sb-section">WELL-BEING</div>
+      <div class="sb-item" data-page="checkin"><span class="sb-icon">♡</span>Well-Being Check-In</div>
+      <div class="sb-item" data-page="support"><span class="sb-icon">◈</span>AI Companion</div>
+      <div class="sb-section">PLANNING</div>
+      <div class="sb-item" data-page="academic"><span class="sb-icon">◑</span>Academic Planner</div>
+    </div>
+    <div class="sb-bottom">
+      <div class="sb-sign-out" onclick="signOut()">← Sign out</div>
+    </div>
+  </div>
+  <!-- MAIN -->
+  <div class="app-main">
+    <div class="app-topbar">
+      <div class="tb-title" id="tb-title">Dashboard</div>
+      <div class="tb-right">
+        <button class="tb-notif" onclick="showNotifs()">🔔<span class="tb-dot"></span></button>
+        <button class="tb-user-btn" onclick="nav('checkin')">
+          <div class="tb-avatar" id="tb-avatar">ME</div>
+          <span style="font-size:12px;color:var(--muted)" id="tb-name">Maya</span>
+        </button>
+      </div>
+    </div>
+    <div class="app-content" id="app-content"></div>
+  </div>
+</div>
+
+<!-- SHARED MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modal-title"></h3><button class="modal-close" onclick="closeModal()">×</button></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA LAYER — career path configurations
+// ═══════════════════════════════════════════════════════════════
+const CAREER_PATHS = {
+  banking: {
+    label:'Investment Banking', icon:'🏦', short:'IB',
+    skills:['Financial Modeling','Valuation','DCF Analysis','M&A Process','Capital Markets'],
+    timeline:[
+      {label:'Networking season begins — target analysts at BB banks',date:'Sep 1',status:'past',tag:'Networking',tip:'Cold email 5 analysts per week. Response rate ~20%, so volume matters.'},
+      {label:'Goldman Sachs, JPMorgan, Morgan Stanley apps close',date:'Oct 1',status:'past',tag:'Application',tip:'These are the earliest closers. Do NOT miss these.'},
+      {label:'Online assessments (HireVue, Pymetrics)',date:'Oct–Nov',status:'now',tag:'Assessment',tip:'Practice HireVue specifically — delivery and confidence on camera matter as much as content.'},
+      {label:'First-round interviews (phone/video)',date:'Nov',status:'future',tag:'Interview',tip:'Expect technicals: walk me through a DCF, M&A accretion/dilution, LBO basics.'},
+      {label:'Superday (final round)',date:'Nov–Dec',status:'future',tag:'Interview',tip:'4–8 interviews in one day. Stamina and consistency are what separates candidates here.'},
+      {label:'Offers extended',date:'Dec–Jan',status:'future',tag:'Offer',tip:'Exploding offers are common. Know your deadline and negotiate if needed.'},
+    ],
+    jobs:[
+      {company:'Goldman Sachs',role:'Summer Analyst – IBD',status:'Applied',deadline:'Oct 1',priority:'High',stage:'HireVue Sent'},
+      {company:'JPMorgan',role:'Investment Banking Analyst',status:'Interview',deadline:'Oct 15',priority:'High',stage:'Round 1 Scheduled – Nov 3'},
+      {company:'Morgan Stanley',role:'IBD Summer Analyst',status:'Applied',deadline:'Oct 10',priority:'High',stage:'Resume Review'},
+      {company:'Bank of America',role:'Global Banking Summer Analyst',status:'Wishlist',deadline:'Nov 1',priority:'Medium',stage:'Not started'},
+      {company:'Lazard',role:'Financial Advisory Analyst',status:'Rejected',deadline:'Sep 20',priority:'Medium',stage:'Rejected post-resume'},
+      {company:'Jefferies',role:'IBD Analyst',status:'Applied',deadline:'Oct 20',priority:'Medium',stage:'Application submitted'},
+    ],
+    contacts:[
+      {name:'Sarah Kim',company:'Goldman Sachs',role:'Analyst – IBD',status:'Completed',date:'Oct 10',followup:true,notes:'Strong conversation about M&A practice — suggested connecting with her VP'},
+      {name:'Marcus Torres',company:'JPMorgan',role:'Associate',status:'Scheduled',date:'Oct 22',followup:false,notes:'Warm intro via Professor Chen'},
+      {name:'Lily Zhang',company:'Morgan Stanley',role:'Analyst',status:'Pending',date:null,followup:false,notes:'Cold outreach — sent Oct 5, no response'},
+      {name:'James Wu',company:'Lazard',role:'VP',status:'Completed',date:'Sep 28',followup:false,notes:'Great insight on boutique vs. bulge bracket culture'},
+    ],
+    programs:[
+      {name:'Goldman Sachs Possibilities Summit',type:'Diversity',deadline:'Nov 10',target:'Black, Hispanic/Latino students',status:'Apply',fit:98},
+      {name:'JPMorgan WINNING Women in Finance',type:'Diversity',deadline:'Oct 25',target:'Women in finance',status:'Apply',fit:96},
+      {name:'Morgan Stanley Early Insights Program',type:'Early Talent',deadline:'Oct 30',target:'Sophomore & junior students',status:'Applied',fit:90},
+      {name:'Lazard Freshman Discovery Program',type:'Early Talent',deadline:'Nov 15',target:'First-gen & underrepresented students',status:'Apply',fit:85},
+      {name:'Bank of America Campus Immersion',type:'Early Talent',deadline:'Nov 20',target:'All undergraduates',status:'Apply',fit:78},
+    ],
+    interviewQs:[
+      {q:'Walk me through a DCF.',competency:'Technical',tip:'Revenue → EBITDA → EBIT → NOPAT → FCF → Discount at WACC → Terminal Value → Enterprise Value → Equity Value. Know every step cold.'},
+      {q:'Why investment banking over consulting or corporate finance?',competency:'Motivation',tip:'Be specific: deal exposure, transaction complexity, accelerated learning. "I want to be where capital flows" is a strong framing.'},
+      {q:'Tell me about a time you worked under significant time pressure.',competency:'Behavioral',tip:'STAR format. Quantify: "3-day deadline," "managed 4 simultaneous deliverables." Show you thrive under pressure, not just survive it.'},
+      {q:'What is an LBO and how does it create value?',competency:'Technical',tip:'Leverage amplifies equity returns. Value creation: operational improvements, multiple expansion, debt paydown. Know all three levers.'},
+      {q:'Why Goldman Sachs specifically?',competency:'Fit',tip:'Research 2–3 specific: a deal they advised on, their #1 M&A league table ranking, a specific coverage group you want to work in.'},
+    ],
+    courses:[
+      {code:'FIN F380',name:'Corporate Finance',relevance:'Core for IB — DCF, WACC, capital structure',rec:true},
+      {code:'FIN F494',name:'Financial Modeling',relevance:'Excel-based modeling — expected in all IB interviews',rec:true},
+      {code:'ACCT A328',name:'Financial Statement Analysis',relevance:'Reading income statements, balance sheets for deal work',rec:true},
+      {code:'FIN F420',name:'Investments',relevance:'Portfolio theory, valuation multiples',rec:false},
+      {code:'ECON E471',name:'Advanced Microeconomics',relevance:'Useful for macro context in coverage groups',rec:false},
+    ],
+    aiInsight:'Your McKinsey recruiting cycle conflicts with IB superday season in November. You should prioritize IB now — consulting can wait for spring recruiting if needed.',
+    stress_tips:['Technical anxiety is common. Schedule 30 mins of "cold practice" questions daily — 10 days of reps beats 1 marathon study session.','Superday prep: practice 8 back-to-back interviews with friends. Stamina is a real differentiator.'],
+  },
+  consulting: {
+    label:'Management Consulting', icon:'📊', short:'MBB',
+    skills:['Case Interviews','Structured Problem Solving','Data Analysis','Slide Decks','Client Management'],
+    timeline:[
+      {label:'Resume & cover letter submissions open (MBB)',date:'Sep 1',status:'past',tag:'Application',tip:'McKinsey, BCG, Bain all have specific resume formats. Tailor each one.'},
+      {label:'BCG, Bain first-round invitations sent',date:'Oct 1–15',status:'past',tag:'Interview',tip:'If no invite after 2 weeks, follow up with your campus recruiter — not the general inbox.'},
+      {label:'McKinsey PEI + case first rounds',date:'Oct–Nov',status:'now',tag:'Interview',tip:'Practice 2 cases every day until your first round. Partner-led cases feel different from peer cases — do both.'},
+      {label:'Second round / final round cases',date:'Nov',status:'future',tag:'Interview',tip:'2–3 cases plus a personal experience interview. The PEI matters as much as the case.'},
+      {label:'Offer calls from MBB',date:'Nov–Dec',status:'future',tag:'Offer',tip:'Expect a verbal offer first, then written within a week.'},
+      {label:'Full-time signing deadline (if applicable)',date:'Jan',status:'future',tag:'Decision',tip:'You can negotiate signing bonuses and start dates more than most think.'},
+    ],
+    jobs:[
+      {company:'McKinsey & Company',role:'Business Analyst',status:'Interview',deadline:'Nov 1',priority:'High',stage:'Round 1 Scheduled – Oct 28'},
+      {company:'Boston Consulting Group',role:'Associate',status:'Applied',deadline:'Oct 15',priority:'High',stage:'Application submitted'},
+      {company:'Bain & Company',role:'Associate Consultant Intern',status:'Applied',deadline:'Oct 20',priority:'High',stage:'Resume review'},
+      {company:'Deloitte S&O',role:'Consulting Analyst',status:'Wishlist',deadline:'Nov 10',priority:'Medium',stage:'Not started'},
+      {company:'Oliver Wyman',role:'Associate',status:'Rejected',deadline:'Sep 25',priority:'Medium',stage:'Rejected – resume screen'},
+      {company:'Kearney',role:'Business Analyst',status:'Applied',deadline:'Nov 5',priority:'Low',stage:'Application submitted'},
+    ],
+    contacts:[
+      {name:'Emily Chen',company:'McKinsey',role:'Business Analyst',status:'Completed',date:'Oct 5',followup:true,notes:'Gave great case prep advice — practice PEI as hard as cases'},
+      {name:'David Park',company:'BCG',role:'Associate',status:'Scheduled',date:'Oct 20',followup:false,notes:'Scheduled via LinkedIn — alumni connection'},
+      {name:'Aisha Johnson',company:'Bain',role:'Case Team Leader',status:'Pending',date:null,followup:false,notes:'Cold email sent Sep 30'},
+      {name:'Tom Rivera',company:'Deloitte',role:'Senior Consultant',status:'Completed',date:'Sep 22',followup:false,notes:'Suggested applying to S&O track specifically'},
+    ],
+    programs:[
+      {name:'McKinsey Freshman Leadership Summit',type:'Early Talent',deadline:'Oct 20',target:'First-gen & diverse students',status:'Applied',fit:95},
+      {name:'BCG Consulting Challenge',type:'Competition',deadline:'Oct 28',target:'All undergraduates — case comp',status:'Apply',fit:92},
+      {name:'Bain Women in Consulting Summit',type:'Diversity',deadline:'Nov 1',target:'Women interested in consulting',status:'Apply',fit:88},
+      {name:'Deloitte Discovery Externship',type:'Early Talent',deadline:'Nov 15',target:'First-gen + first-year students',status:'Apply',fit:82},
+      {name:'Accenture NextGen Scholarship',type:'Scholarship',deadline:'Dec 1',target:'Diverse STEM & business students',status:'Apply',fit:75},
+    ],
+    interviewQs:[
+      {q:'Our client is a grocery chain whose profits have declined 15% YoY. How do you begin?',competency:'Case',tip:'Structure first: clarify the objective, then build a framework. Profits = Revenue – Costs. Is this a revenue problem or a cost problem?'},
+      {q:'Tell me about a time you had to persuade someone who strongly disagreed with you.',competency:'PEI',tip:'McKinsey calls this "Personal Impact." Show influence without authority. Avoid making the other person the villain.'},
+      {q:'How many gas stations are there in the United States?',competency:'Market Sizing',tip:'US population 330M → ~130M households → ~50% have cars → 65M cars → average fill-up every 2 weeks → ~4.5M fill-ups/day → gas station serves ~250/day → ~18K stations. Real answer: ~145K. Show your process.'},
+      {q:'Why McKinsey over BCG or Bain?',competency:'Fit',tip:'Specific: McKinsey\'s One Firm model, global staffing, specific practice area. Never "McKinsey is the best" — that\'s not a reason.'},
+      {q:'Walk me through a time you led a team through ambiguity.',competency:'PEI',tip:'Leadership Through Others is McKinsey\'s core PEI theme. Show you mobilized people without a formal mandate.'},
+    ],
+    courses:[
+      {code:'BUS X302',name:'Business Analytics',relevance:'Data-driven problem solving — expected in case interviews',rec:true},
+      {code:'BUS M310',name:'Marketing Strategy',relevance:'Market sizing, consumer behavior frameworks',rec:true},
+      {code:'FIN F380',name:'Corporate Finance',relevance:'Profitability and financial cases',rec:true},
+      {code:'ECON E471',name:'Advanced Microeconomics',relevance:'Supply/demand analysis in market-sizing cases',rec:false},
+      {code:'BUS D301',name:'Operations Management',relevance:'Process improvement cases — common in consulting',rec:false},
+    ],
+    aiInsight:'You have 10 days until your McKinsey Round 1. Students who do 2 timed cases per day in the final 10 days have a significantly higher pass rate. Block 60 minutes daily now.',
+    stress_tips:['Case anxiety peaks 72 hours before the interview. Shift from learning to executing — practice cold, timed cases only in the last 3 days.','If a case goes badly in round 1, you still have other cases in the same round. Reset fast.'],
+  },
+  tech: {
+    label:'Tech / Product', icon:'💻', short:'Tech',
+    skills:['Technical Interviews','LeetCode','System Design','Product Sense','Behavioral Questions'],
+    timeline:[
+      {label:'Big Tech apps open (Google, Meta, Microsoft)',date:'Aug–Sep',status:'past',tag:'Application',tip:'Apply within the first 2 weeks of apps opening — later applicants see fewer spots.'},
+      {label:'Online Assessments (OA) sent out',date:'Sep–Oct',status:'past',tag:'Assessment',tip:'LeetCode medium-difficulty. Must complete within 7 days of receiving. Solve in your best language.'},
+      {label:'Technical phone screens',date:'Oct–Nov',status:'now',tag:'Interview',tip:'45 min coding interview. Think out loud. Ask clarifying questions before writing code.'},
+      {label:'Virtual onsite / loop interviews',date:'Nov–Dec',status:'future',tag:'Interview',tip:'4–6 rounds: coding, system design, behavioral. The behavioral rounds matter more than most realize.'},
+      {label:'Offers extended',date:'Dec–Jan',status:'future',tag:'Offer',tip:'Tech offers are negotiable. Counter-offer is standard and expected — do not feel uncomfortable doing it.'},
+      {label:'Intern → FT conversion decisions',date:'Sep (following year)',status:'future',tag:'Decision',tip:'80%+ conversion rates at most big tech companies for strong performers.'},
+    ],
+    jobs:[
+      {company:'Google',role:'STEP Intern (Software Engineering)',status:'Interview',deadline:'Oct 30',priority:'High',stage:'Phone Screen Scheduled – Oct 25'},
+      {company:'Meta',role:'Software Engineering Intern',status:'Applied',deadline:'Nov 1',priority:'High',stage:'OA Completed'},
+      {company:'Microsoft',role:'Explore Program Intern',status:'Applied',deadline:'Oct 15',priority:'High',stage:'Application submitted'},
+      {company:'Amazon',role:'SDE Intern',status:'Wishlist',deadline:'Nov 15',priority:'Medium',stage:'Not started'},
+      {company:'Apple',role:'Software Engineering Intern',status:'Rejected',deadline:'Oct 1',priority:'Medium',stage:'Rejected – OA score'},
+      {company:'Stripe',role:'Software Engineering Intern',status:'Applied',deadline:'Nov 20',priority:'Medium',stage:'Application submitted'},
+    ],
+    contacts:[
+      {name:'Kevin Liu',company:'Google',role:'Software Engineer L4',status:'Completed',date:'Oct 8',followup:true,notes:'Great system design tips — suggested practicing on Pramp.com'},
+      {name:'Priya Nair',company:'Meta',role:'SWE Intern (prev)',status:'Scheduled',date:'Oct 19',followup:false,notes:'IU alum — connected via LinkedIn'},
+      {name:'Chris Park',company:'Microsoft',role:'Program Manager',status:'Pending',date:null,followup:false,notes:'Cold email sent Oct 2'},
+      {name:'Ana Rodriguez',company:'Stripe',role:'SWE',status:'Completed',date:'Sep 25',followup:false,notes:'Suggested focusing on product sense for PM track'},
+    ],
+    programs:[
+      {name:'Google BOLD Immersion Program',type:'Diversity',deadline:'Nov 5',target:'Historically underrepresented students',status:'Apply',fit:97},
+      {name:'Microsoft Explore Program',type:'Early Talent',deadline:'Nov 30',target:'Sophomore CS & Engineering students',status:'Apply',fit:94},
+      {name:'Meta University Program',type:'Diversity',deadline:'Oct 30',target:'Black & Hispanic students in CS',status:'Applied',fit:91},
+      {name:'Salesforce Future Force',type:'Early Talent',deadline:'Nov 15',target:'First-gen tech students',status:'Apply',fit:85},
+      {name:'Palantir Path Program',type:'Diversity',deadline:'Dec 1',target:'Women & underrepresented students',status:'Apply',fit:80},
+    ],
+    interviewQs:[
+      {q:'Write a function to find the two numbers in an array that sum to a target value.',competency:'Coding',tip:'Brute force O(n²) first, then optimize to O(n) with a hash map. Always talk through tradeoffs before optimizing.'},
+      {q:'Design a URL shortener like bit.ly.',competency:'System Design',tip:'Cover: API design, database schema (SQL vs NoSQL), hash function, read/write ratio, scalability. Draw a diagram as you talk.'},
+      {q:'Tell me about a project you\'re most proud of and why.',competency:'Behavioral',tip:'Pick something technical with real impact. Explain the problem, your specific contribution, and what you\'d do differently.'},
+      {q:'How would you improve Google Maps?',competency:'Product Sense',tip:'Framework: User segment → Key use cases → Current pain points → Prioritized solutions → Success metrics. Don\'t jump to features.'},
+      {q:'What\'s the difference between a process and a thread?',competency:'CS Fundamentals',tip:'Process: independent memory space. Thread: shared memory within a process. Context switching, race conditions, mutex — know the implications.'},
+    ],
+    courses:[
+      {code:'CSCI C343',name:'Data Structures',relevance:'Core for all technical interviews — trees, graphs, hash maps',rec:true},
+      {code:'CSCI B351',name:'Intro to Artificial Intelligence',relevance:'ML teams, product AI features — increasingly expected',rec:true},
+      {code:'CSCI P465',name:'Software Engineering',relevance:'System design, engineering practices',rec:true},
+      {code:'INFO I421',name:'Database Concepts',relevance:'SQL expected in data/backend interviews',rec:false},
+      {code:'CSCI B441',name:'Computer Networks',relevance:'Networking concepts for system design rounds',rec:false},
+    ],
+    aiInsight:'You have a Google phone screen in 7 days. Priority: 2 LeetCode mediums per day on arrays and strings. Then 1 mock system design session. Start today — not tomorrow.',
+    stress_tips:['Imposter syndrome is endemic in tech recruiting. The skills you need are learnable — they\'re not measuring inherent talent.','If you fail an OA, most companies allow reapplication after 6 months. It\'s not a permanent door close.'],
+  },
+  finance: {
+    label:'Corporate Finance / PE', icon:'📈', short:'Finance',
+    skills:['Financial Modeling','Valuation','LBO Modeling','Fund Analysis','Portfolio Management'],
+    timeline:[
+      {label:'Big 4 & F500 finance rotational programs open',date:'Sep',status:'past',tag:'Application',tip:'These programs have early deadlines — many close before October.'},
+      {label:'PE/VC networking season — build analyst relationships now',date:'Sep–Oct',status:'past',tag:'Networking',tip:'PE firms almost never post open roles. 90% of entry-level hires are through warm referrals from IB analysts.'},
+      {label:'Corporate finance FP&A & treasury applications',date:'Oct–Nov',status:'now',tag:'Application',tip:'F500 programs like GE Capital Rotation or Citi TTS have structured timelines — find them on Handshake.'},
+      {label:'First-round interviews (rotational programs)',date:'Nov',status:'future',tag:'Interview',tip:'Behavioral + technical: explain ROI, IRR, payback period. They want analytical rigor + communication.'},
+      {label:'PE associate applications (post-IB path)',date:'Jan–Feb',status:'future',tag:'Application',tip:'Most PE firms hire 2nd-year IB analysts — but networking starts now.'},
+      {label:'FT offer decisions',date:'Dec–Feb',status:'future',tag:'Offer',tip:'Many F500 programs accept rolling offers — early application matters.'},
+    ],
+    jobs:[
+      {company:'Blackstone',role:'Analyst – Private Equity (via IB)',status:'Wishlist',deadline:'Jan 2026',priority:'High',stage:'Build IB experience first'},
+      {company:'General Electric',role:'Financial Management Program',status:'Applied',deadline:'Oct 30',priority:'High',stage:'Application submitted'},
+      {company:'Citi',role:'Treasury & Trade Solutions Analyst',status:'Interview',deadline:'Nov 1',priority:'High',stage:'Round 1 Scheduled'},
+      {company:'PwC',role:'Deals Analyst',status:'Applied',deadline:'Nov 5',priority:'Medium',stage:'Application submitted'},
+      {company:'EY-Parthenon',role:'Strategy Analyst',status:'Wishlist',deadline:'Nov 15',priority:'Medium',stage:'Not started'},
+      {company:'Vanguard',role:'Investment Management Program',status:'Applied',deadline:'Oct 25',priority:'Medium',stage:'Resume review'},
+    ],
+    contacts:[
+      {name:'Rachel Yoo',company:'Blackstone',role:'PE Analyst',status:'Completed',date:'Oct 2',followup:true,notes:'Critical advice: get IB experience first, then lateral to PE'},
+      {name:'Brian Kim',company:'GE Capital',role:'Financial Manager',status:'Scheduled',date:'Oct 18',followup:false,notes:'IU alum, reached out via LinkedIn'},
+      {name:'Anika Patel',company:'PwC Deals',role:'Senior Associate',status:'Pending',date:null,followup:false,notes:'Cold outreach — no reply yet'},
+      {name:'Will Thompson',company:'Vanguard',role:'Portfolio Analyst',status:'Completed',date:'Sep 15',followup:false,notes:'Great insight on buy-side vs sell-side culture'},
+    ],
+    programs:[
+      {name:'Blackstone Future Women in Finance',type:'Diversity',deadline:'Nov 10',target:'Women targeting finance',status:'Apply',fit:96},
+      {name:'JP Morgan HBCU & Diverse University Program',type:'Diversity',deadline:'Oct 25',target:'Diverse finance students',status:'Apply',fit:93},
+      {name:'CFA Institute Scholarship',type:'Scholarship',deadline:'Nov 30',target:'Finance students pursuing CFA',status:'Apply',fit:88},
+      {name:'Vanguard MLT Finance Fellows',type:'Early Talent',deadline:'Dec 1',target:'First-gen finance students',status:'Apply',fit:84},
+      {name:'T. Rowe Price College to Wall Street',type:'Early Talent',deadline:'Nov 15',target:'Diverse students in finance',status:'Apply',fit:80},
+    ],
+    interviewQs:[
+      {q:'Walk me through an LBO model.',competency:'Technical',tip:'Sources & Uses → Income Statement projections → Debt schedule → Exit multiple → IRR. Know how each lever (multiple, leverage, EBITDA growth) affects returns.'},
+      {q:'Why corporate finance over investment banking?',competency:'Motivation',tip:'Long-term ownership of financial decisions vs. advisory. Specific: operational exposure, full P&L visibility, cross-functional leadership.'},
+      {q:'What is the difference between IRR and NPV?',competency:'Technical',tip:'IRR: % return assuming reinvestment at same rate. NPV: absolute value in today\'s dollars. Use NPV for accept/reject, IRR for comparing projects.'},
+      {q:'Tell me about a time you used data to make a recommendation.',competency:'Behavioral',tip:'Specific data type, how you gathered it, what the analysis showed, and how it changed the decision. Results must be quantified.'},
+      {q:'What do you think drives value creation in private equity?',competency:'Technical',tip:'Three levers: operational improvement (EBITDA growth), financial engineering (leverage), and multiple expansion. Know examples of each.'},
+    ],
+    courses:[
+      {code:'FIN F494',name:'Financial Modeling',relevance:'Excel modeling — LBO, DCF, M&A models',rec:true},
+      {code:'FIN F520',name:'Advanced Corporate Finance',relevance:'Capital structure, M&A theory, valuation',rec:true},
+      {code:'ACCT A328',name:'Financial Statement Analysis',relevance:'Reading financials is foundational for any finance role',rec:true},
+      {code:'FIN F420',name:'Investments',relevance:'Portfolio theory, asset pricing — useful for buy-side',rec:false},
+      {code:'BUS X302',name:'Business Analytics',relevance:'Data analysis for FP&A and financial planning roles',rec:false},
+    ],
+    aiInsight:'PE is a post-IB path for most candidates. Your best move now is to land an IB internship and network heavily with PE analysts in Year 3. Build the pipeline early.',
+    stress_tips:['Finance recruiting timelines are long. Don\'t compare your progress to IB classmates — you\'re on a different track with different timing.'],
+  },
+};
+
+// ═══════════════════════════════════════════════════════════════
+// APP STATE
+// ═══════════════════════════════════════════════════════════════
+let S = {
+  user: null,
+  onboard_step: 0,
+  onboard_data: {},
+  career_path: null,
+  jobs: [],
+  contacts: [],
+  programs: [],
+  chat: [{role:'ai',text:"Hi! I'm your Pathway AI companion — here for support, not judgment. What's on your mind today?"}],
+  checkins: [],
+  page: 'dashboard',
+  interview_q: 0,
+  last_stress: 3,
+};
+
+// ═══════════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════════
+function openGoogleAuth(){ document.getElementById('auth-modal').classList.add('open'); }
+
+function signIn(name, email, initials, role){
+  document.getElementById('auth-modal').classList.remove('open');
+  S.user = {name, email, initials, role};
+  // Check if returning user (has career path saved)
+  const saved = localStorage.getItem('pathway_career_'+email);
+  if(saved){
+    S.career_path = saved;
+    loadCareerData();
+    showApp();
+  } else {
+    showOnboarding();
+  }
+}
+
+function quickDemo(){
+  S.user = {name:'Maya Edwards', email:'maya.edwards@iu.edu', initials:'ME', role:'Junior · Finance'};
+  S.career_path = 'banking';
+  loadCareerData();
+  showApp();
+}
+
+function signOut(){
+  S.user = null; S.career_path = null; S.jobs = []; S.contacts = [];
+  showScreen('screen-landing');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ONBOARDING
+// ═══════════════════════════════════════════════════════════════
+function showOnboarding(){
+  showScreen('screen-onboarding');
+  S.onboard_step = 0;
+  renderOnboardStep();
+}
+
+const OB_STEPS = [
+  {title:"Tell us about yourself", sub:"This helps Pathway personalize your timeline and recommendations"},
+  {title:"Choose your career path", sub:"Don't worry — you can change this anytime"},
+  {title:"Your recruiting context", sub:"So Pathway knows where you're starting from"},
+  {title:"Your personalized timeline is ready", sub:"Here's what Pathway built for you based on your profile"},
+];
+
+function renderOnboardStep(){
+  const step = S.onboard_step;
+  document.getElementById('ob-title').textContent = OB_STEPS[step].title;
+  document.getElementById('ob-sub').textContent = OB_STEPS[step].sub;
+  for(let i=0;i<4;i++) document.getElementById('pill-'+i).className = 'step-pill'+(i<=step?' done':'');
+  const el = document.getElementById('ob-content');
+  if(step===0) el.innerHTML = renderOB0();
+  else if(step===1) el.innerHTML = renderOB1();
+  else if(step===2) el.innerHTML = renderOB2();
+  else el.innerHTML = renderOB3();
+}
+
+function renderOB0(){
+  const u = S.user;
+  return `<div class="ob-card">
+    <div class="ob-row2">
+      <div class="ob-field"><label class="ob-label">First name</label><input class="ob-input" id="ob-fname" value="${u.name.split(' ')[0]}"></div>
+      <div class="ob-field"><label class="ob-label">Last name</label><input class="ob-input" id="ob-lname" value="${u.name.split(' ')[1]||''}"></div>
+    </div>
+    <div class="ob-row2">
+      <div class="ob-field"><label class="ob-label">Year in school</label>
+        <select class="ob-select" id="ob-year">
+          <option>First-year</option><option>Sophomore</option><option selected>Junior</option><option>Senior</option>
+        </select>
+      </div>
+      <div class="ob-field"><label class="ob-label">Major</label><input class="ob-input" id="ob-major" placeholder="e.g. Finance" value="Finance"></div>
+    </div>
+    <div class="ob-field"><label class="ob-label">School</label>
+      <select class="ob-select" id="ob-school">
+        <option>Kelley School of Business, IU</option><option>Luddy School of Informatics, IU</option><option>IU College of Arts & Sciences</option><option>Other IU school</option>
+      </select>
+    </div>
+    <div class="ob-field"><label class="ob-label">Are you a first-generation college student?</label>
+      <select class="ob-select" id="ob-firstgen"><option value="yes">Yes</option><option value="no">No</option><option value="prefer">Prefer not to say</option></select>
+    </div>
+    <div class="ob-field"><label class="ob-label">Do you require visa sponsorship?</label>
+      <select class="ob-select" id="ob-visa"><option value="no">No</option><option value="yes">Yes — I need OPT/H1B sponsorship</option></select>
+    </div>
+  </div>
+  <button class="ob-btn" onclick="saveOB0()">Continue →</button>`;
+}
+
+function saveOB0(){
+  S.onboard_data = {
+    fname: document.getElementById('ob-fname').value,
+    year: document.getElementById('ob-year').value,
+    major: document.getElementById('ob-major').value,
+    school: document.getElementById('ob-school').value,
+    firstgen: document.getElementById('ob-firstgen').value,
+    visa: document.getElementById('ob-visa').value,
+  };
+  S.onboard_step = 1; renderOnboardStep();
+}
+
+function renderOB1(){
+  const paths = [
+    {key:'banking',icon:'🏦',name:'Investment Banking',desc:'Goldman, JPMorgan, Morgan Stanley — deal-driven, high intensity, highest ceiling'},
+    {key:'consulting',icon:'📊',name:'Management Consulting',desc:'McKinsey, BCG, Bain — structured problem-solving, client work, case interviews'},
+    {key:'tech',icon:'💻',name:'Tech / Software Engineering',desc:'Google, Meta, Microsoft — coding interviews, systems, product roles'},
+    {key:'finance',icon:'📈',name:'Corporate Finance / PE',desc:'FP&A, treasury, private equity — financial ownership and long-term analysis'},
+    {key:'other1',icon:'🌐',name:'Marketing / Brand',desc:'CPG, agencies, brand strategy — creative + analytical roles'},
+    {key:'other2',icon:'⚖️',name:'Law / Policy',desc:'Pre-law, government, nonprofits — public impact-focused careers'},
+  ];
+  const sel = S.career_path;
+  return `<div class="ob-card">
+    <div class="career-grid">
+      ${paths.map(p=>`<div class="career-card${sel===p.key?' sel':''}" onclick="selectCareer('${p.key}')">
+        <div class="cc-icon">${p.icon}</div>
+        <div class="cc-name">${p.name}</div>
+        <div class="cc-desc">${p.desc}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <button class="ob-btn" onclick="saveOB1()" ${!sel?'disabled style="opacity:0.5"':''} id="ob1-btn">Continue →</button>
+  <button class="ob-btn-back" onclick="S.onboard_step=0;renderOnboardStep()">← Back</button>`;
+}
+
+function selectCareer(key){
+  S.career_path = key;
+  document.querySelectorAll('.career-card').forEach(c=>{
+    c.classList.toggle('sel', c.getAttribute('onclick').includes("'"+key+"'"));
+  });
+  const btn = document.getElementById('ob1-btn');
+  if(btn){btn.disabled=false;btn.style.opacity='1';}
+}
+
+function saveOB1(){
+  if(!S.career_path){return;}
+  if(!CAREER_PATHS[S.career_path]){
+    S.career_path = 'banking';
+    alert("That path is coming soon! We've placed you in Investment Banking for now.");
+  }
+  S.onboard_step = 2; renderOnboardStep();
+}
+
+function renderOB2(){
+  return `<div class="ob-card">
+    <div class="ob-field"><label class="ob-label">What stage of recruiting are you at?</label>
+      <select class="ob-select" id="ob-stage">
+        <option>Just starting — I don't know where to begin</option>
+        <option>Exploring — I know the field, not the process</option>
+        <option selected>Actively recruiting — I have applications out</option>
+        <option>Advanced — I have interviews scheduled</option>
+      </select>
+    </div>
+    <div class="ob-field"><label class="ob-label">How strong is your professional network?</label>
+      <select class="ob-select" id="ob-network">
+        <option>None — I don't know anyone in this industry</option>
+        <option selected>Limited — 1–3 people I could reach out to</option>
+        <option>Moderate — I have some connections but need more</option>
+        <option>Strong — I have mentors and warm contacts</option>
+      </select>
+    </div>
+    <div class="ob-field"><label class="ob-label">Biggest challenge right now (select one)</label>
+      <select class="ob-select" id="ob-challenge">
+        <option>I don't know the recruiting timeline or process</option>
+        <option>I'm overwhelmed by how many things to track</option>
+        <option selected>I'm anxious about interviews and not feeling prepared</option>
+        <option>I don't have a strong network to get referrals</option>
+        <option>I'm balancing recruiting with heavy academics</option>
+      </select>
+    </div>
+    <div class="ob-field"><label class="ob-label">How are you feeling about recruiting overall? (1 = very stressed, 5 = confident)</label>
+      <div class="mood-row" style="margin-top:8px" id="ob-mood-row">
+        ${[1,2,3,4,5].map(n=>`<div class="mood-btn${n===3?' sel':''}" onclick="obSetMood(${n},this)">${n===1?'😰':n===2?'😟':n===3?'😐':n===4?'🙂':'😊'}<br><span style="font-size:10px">${n}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <button class="ob-btn" onclick="saveOB2()">Build my timeline →</button>
+  <button class="ob-btn-back" onclick="S.onboard_step=1;renderOnboardStep()">← Back</button>`;
+}
+
+function obSetMood(n, el){
+  document.querySelectorAll('#ob-mood-row .mood-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  S.onboard_data.mood = n;
+  S.last_stress = n;
+}
+
+function saveOB2(){
+  S.onboard_data.stage = document.getElementById('ob-stage').value;
+  S.onboard_data.network = document.getElementById('ob-network').value;
+  S.onboard_data.challenge = document.getElementById('ob-challenge').value;
+  S.onboard_step = 3; renderOnboardStep();
+}
+
+function renderOB3(){
+  const cp = CAREER_PATHS[S.career_path];
+  if(!cp) return '';
+  const now_items = cp.timeline.filter(t=>t.status!=='past').slice(0,5);
+  return `<div class="timeline-preview" style="margin-bottom:16px">
+    <div class="tp-header">Your ${cp.label} Recruiting Timeline — generated for ${S.onboard_data.fname||S.user.name.split(' ')[0]}</div>
+    ${now_items.map(t=>`<div class="tp-item">
+      <div class="tp-dot ${t.status}"></div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500">${t.label}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">${t.tip.substring(0,80)}...</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;margin-left:12px">
+        <div class="tp-date">${t.date}</div>
+        <span class="tag t-${t.tag==='Interview'?'blue':t.tag==='Application'?'cr':t.tag==='Offer'?'green':t.tag==='Networking'?'purple':'gray'} tp-tag" style="margin-top:4px">${t.tag}</span>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div class="ob-card" style="background:var(--cream2);border-color:var(--cream2)">
+    <div style="font-size:14px;font-weight:600;color:var(--dark);margin-bottom:8px">🎯 Pathway has personalized your experience for:</div>
+    <div style="font-size:13px;color:var(--text);line-height:1.8">
+      ${cp.skills.map(s=>`<span class="tag t-cr" style="margin:2px">${s}</span>`).join(' ')}
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:12px">All job recommendations, email templates, interview questions, and well-being resources are now tailored to <strong>${cp.label}</strong> recruiting.</div>
+  </div>
+  <button class="ob-btn" onclick="completeOnboarding()">Enter Pathway →</button>`;
+}
+
+function completeOnboarding(){
+  if(S.user) localStorage.setItem('pathway_career_'+S.user.email, S.career_path);
+  loadCareerData();
+  showApp();
+}
+
+function loadCareerData(){
+  const cp = CAREER_PATHS[S.career_path];
+  if(!cp) return;
+  S.jobs = cp.jobs.map((j,i)=>({...j,id:i+1,notes:''}));
+  S.contacts = cp.contacts.map((c,i)=>({...c,id:i+1}));
+  S.programs = cp.programs.map((p,i)=>({...p,id:i+1}));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// APP
+// ═══════════════════════════════════════════════════════════════
+function showApp(){
+  if(S.user){
+    document.getElementById('sb-avatar').textContent = S.user.initials;
+    document.getElementById('sb-uname').textContent = S.user.name;
+    document.getElementById('sb-uemail').textContent = S.user.email;
+    document.getElementById('tb-avatar').textContent = S.user.initials;
+    document.getElementById('tb-name').textContent = S.user.name.split(' ')[0];
+    const cp = CAREER_PATHS[S.career_path];
+    if(cp) document.getElementById('sb-path-badge').textContent = cp.icon+' '+cp.label;
+  }
+  showScreen('screen-app');
+  // nav listeners
+  document.querySelectorAll('.sb-item').forEach(el=>{
+    el.addEventListener('click',()=>nav(el.dataset.page));
+  });
+  nav('dashboard');
+}
+
+function nav(page){
+  S.page = page;
+  document.querySelectorAll('.sb-item').forEach(el=>el.classList.toggle('active', el.dataset.page===page));
+  const titles = {dashboard:'Dashboard',timeline:'My Recruiting Timeline',jobs:'Job Tracker',resume:'Resume & Cover Letter',network:'Coffee Chat Tracker',email:'Email Generator',interview:'Interview Prep',programs:'Programs & Diversity Opportunities',checkin:'Well-Being Check-In',support:'AI Companion',academic:'Academic Planner'};
+  document.getElementById('tb-title').textContent = titles[page]||page;
+  const content = document.getElementById('app-content');
+  content.innerHTML = '';
+  const renders = {dashboard:renderDashboard,timeline:renderTimeline,jobs:renderJobs,resume:renderResume,network:renderNetwork,email:renderEmail,interview:renderInterview,programs:renderPrograms,checkin:renderCheckin,support:renderSupport,academic:renderAcademic};
+  if(renders[page]) renders[page](content);
+  content.classList.remove('fade-in'); void content.offsetWidth; content.classList.add('fade-in');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════════════
+function renderDashboard(el){
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  const apps = S.jobs.filter(j=>j.status!=='Wishlist').length;
+  const interviews = S.jobs.filter(j=>j.status==='Interview').length;
+  const offers = S.jobs.filter(j=>j.status==='Offer').length;
+  const chats = S.contacts.filter(c=>c.status==='Completed').length;
+  const nextTl = cp.timeline.find(t=>t.status==='now'||t.status==='future');
+  const name = S.user ? S.user.name.split(' ')[0] : 'there';
+  el.innerHTML = `
+  <div class="insight-banner">
+    <div class="insight-icon">⚡</div>
+    <div class="insight-text">
+      <h4>Good morning, ${name}. Here's your Pathway insight for today.</h4>
+      <p>${cp.aiInsight}</p>
+    </div>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);flex-shrink:0;margin-left:auto" onclick="nav('interview')">Take action →</button>
+  </div>
+  <div class="g4 gap20">
+    <div class="stat-card"><span class="stat-num">${apps}</span><span class="stat-lbl">Applications submitted</span><span class="stat-trend trend-up">↑ 2 this week</span></div>
+    <div class="stat-card"><span class="stat-num">${interviews}</span><span class="stat-lbl">Active interviews</span><span class="stat-trend trend-warn">${interviews>0?'Prep required':'Build pipeline'}</span></div>
+    <div class="stat-card"><span class="stat-num">${offers}</span><span class="stat-lbl">Offers received</span><span class="stat-trend ${offers>0?'trend-up':''}">${offers>0?'🎉 Congratulations':'Keep applying'}</span></div>
+    <div class="stat-card"><span class="stat-num">${chats}</span><span class="stat-lbl">Coffee chats done</span><span class="stat-trend trend-up">↑ 1 this month</span></div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="card gap20">
+        <div class="card-title">🔥 Today's 3 actions<span>AI-prioritized for you</span></div>
+        ${dashboardActions(cp).map((a,i)=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:${i<2?'1px solid var(--border)':'none'}">
+          <input type="checkbox" style="margin-top:3px;accent-color:var(--cr);flex-shrink:0">
+          <div>
+            <div style="font-size:13px;font-weight:500">${a.task}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">${a.reason}</div>
+          </div>
+          ${a.link?`<button class="btn btn-outline btn-sm" style="flex-shrink:0;margin-left:auto" onclick="nav('${a.link.page}')">${a.link.label}</button>`:''}
+        </div>`).join('')}
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">📅 Upcoming deadlines<span><a style="color:var(--cr);cursor:pointer" onclick="nav('timeline')">View all →</a></span></div>
+        ${cp.timeline.filter(t=>t.status!=='past').slice(0,4).map(t=>`<div class="tl-item">
+          <div class="tl-dot2" style="background:${t.status==='now'?'var(--cr)':'var(--border)'};border:${t.status==='future'?'2px solid var(--cr)':'none'};flex-shrink:0;margin-top:5px;width:10px;height:10px;border-radius:50%"></div>
+          <div style="flex:1;margin-left:12px">
+            <div style="font-size:13px;font-weight:${t.status==='now'?'600':'400'}">${t.label}</div>
+            <div style="font-size:11px;color:var(--muted)">${t.tip.substring(0,65)}...</div>
+          </div>
+          <div style="flex-shrink:0;text-align:right;margin-left:12px">
+            <div style="font-size:11px;color:var(--muted)">${t.date}</div>
+            <span class="tag t-${t.tag==='Interview'?'blue':t.tag==='Application'?'cr':t.tag==='Offer'?'green':'purple'}" style="margin-top:4px;display:inline-flex">${t.tag}</span>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="card gap20">
+        <div class="card-title">📊 Application pipeline<span>${S.career_path?CAREER_PATHS[S.career_path].label:''}</span></div>
+        ${['Wishlist','Applied','Interview','Offer','Rejected'].map(status=>{
+          const count = S.jobs.filter(j=>j.status===status).length;
+          const pct = Math.round(count/Math.max(S.jobs.length,1)*100);
+          return `<div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+              <span style="font-size:13px">${status}</span>
+              <span style="font-size:12px;color:var(--muted)">${count} role${count!==1?'s':''}</span>
+            </div>
+            <div class="pbar"><div class="pfill" style="width:${Math.max(pct*2,count>0?8:0)}%;background:${status==='Offer'?'var(--green)':status==='Rejected'?'#DC2626':'var(--cr)'}"></div></div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">♡ Well-being pulse</div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="score-ring">${S.last_stress}</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500;margin-bottom:4px">${S.last_stress<=2?'Stressed — let\'s address this':S.last_stress<=3?'Managing — stay balanced':S.last_stress<=4?'Doing well — keep it up':'Feeling confident — great!'}</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:10px">${cp.stress_tips[0]}</div>
+            <button class="btn btn-outline btn-sm" onclick="nav('checkin')">Take check-in →</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">🌟 Recommended programs<span><a style="color:var(--cr);cursor:pointer" onclick="nav('programs')">View all →</a></span></div>
+        ${(CAREER_PATHS[S.career_path]||CAREER_PATHS.banking).programs.slice(0,2).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)">
+          <div>
+            <div style="font-size:12px;font-weight:500">${p.name}</div>
+            <div style="font-size:11px;color:var(--muted)">${p.target} · Due ${p.deadline}</div>
+          </div>
+          <span class="tag t-${p.fit>=90?'green':p.fit>=80?'blue':'gray'}" style="flex-shrink:0;margin-left:8px">${p.fit}% fit</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function dashboardActions(cp){
+  const actions = [];
+  const interview_job = S.jobs.find(j=>j.status==='Interview');
+  const followup = S.contacts.find(c=>c.followup && c.status==='Completed');
+  const wishlist = S.jobs.find(j=>j.status==='Wishlist');
+  if(interview_job) actions.push({task:`Prepare for ${interview_job.company} — ${interview_job.stage}`,reason:'Interview prep is your highest-leverage activity right now.',link:{page:'interview',label:'Prep now'}});
+  if(followup) actions.push({task:`Follow up with ${followup.name} at ${followup.company}`,reason:`It's been several days since your chat on ${followup.date}. A timely follow-up keeps the relationship warm.`,link:{page:'email',label:'Draft email'}});
+  actions.push({task:`Complete your bi-weekly well-being check-in`,reason:'Pathway adjusts your recommendations based on your stress levels. Takes 2 minutes.',link:{page:'checkin',label:'Check in'}});
+  if(actions.length<3 && wishlist) actions.push({task:`Start application for ${wishlist.company} — deadline ${wishlist.deadline}`,reason:'This is on your wishlist. Deadline is coming — don\'t let it slip.',link:{page:'jobs',label:'Track it'}});
+  return actions.slice(0,3);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TIMELINE
+// ═══════════════════════════════════════════════════════════════
+function renderTimeline(el){
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  el.innerHTML = `
+  <div class="g2">
+    <div>
+      <div class="card gap20">
+        <div class="card-title">Your ${cp.label} Recruiting Timeline<span>Personalized for your year & stage</span></div>
+        ${cp.timeline.map((t,i)=>`<div style="display:flex;gap:0;${i<cp.timeline.length-1?'':''}">
+          <div style="display:flex;flex-direction:column;align-items:center;margin-right:14px">
+            <div style="width:14px;height:14px;border-radius:50%;background:${t.status==='past'?'rgba(153,0,0,0.25)':t.status==='now'?'var(--cr)':'var(--border)'};border:${t.status==='future'?'2px solid var(--cr)':t.status==='now'?'3px solid rgba(153,0,0,0.2)':'none'};flex-shrink:0;margin-top:3px"></div>
+            ${i<cp.timeline.length-1?`<div style="width:2px;background:var(--border);flex:1;margin:4px 0;min-height:20px"></div>`:''}
+          </div>
+          <div style="flex:1;padding-bottom:20px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+              <div style="font-size:14px;font-weight:${t.status==='now'?'600':'400'};color:${t.status==='past'?'var(--muted)':'var(--dark)'}">${t.label}</div>
+              <div style="flex-shrink:0;margin-left:12px;text-align:right">
+                <div style="font-size:11px;color:var(--muted)">${t.date}</div>
+                <span class="tag t-${t.tag==='Interview'?'blue':t.tag==='Application'?'cr':t.tag==='Offer'?'green':t.tag==='Networking'?'purple':'gray'}" style="display:inline-flex;margin-top:3px;font-size:10px">${t.tag}</span>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.5">${t.tip}</div>
+            ${t.status==='now'?`<div style="margin-top:8px"><span style="background:var(--cr4);color:var(--cr);font-size:11px;font-weight:600;padding:3px 10px;border-radius:4px">← You are here</span></div>`:''}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="card gap20">
+        <div class="card-title">💡 What better-connected students know</div>
+        <div style="font-size:13px;line-height:1.8">
+          ${insiderTips(S.career_path).map(tip=>`<div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;gap:10px">
+            <span style="font-size:16px;flex-shrink:0">📌</span>
+            <span>${tip}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">🎯 Recommended next steps</div>
+        ${nextSteps(S.career_path).map((s,i)=>`<div style="display:flex;gap:10px;padding:10px 0;border-bottom:${i<2?'1px solid var(--border)':'none'}">
+          <div style="width:22px;height:22px;border-radius:50%;background:var(--cr);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${i+1}</div>
+          <div>
+            <div style="font-size:13px;font-weight:500">${s.step}</div>
+            <div style="font-size:11px;color:var(--muted)">${s.detail}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">⏱ Time allocation advice</div>
+        ${timeAllocation(S.career_path).map(t=>`<div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+            <span>${t.label}</span><span style="font-weight:600;color:var(--cr)">${t.pct}%</span>
+          </div>
+          <div class="pbar"><div class="pfill" style="width:${t.pct}%"></div></div>
+        </div>`).join('')}
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Recommended weekly recruiting time breakdown — adjust as your stage changes.</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function insiderTips(path){
+  const tips = {
+    banking:['Most BB banks close applications in <strong>early October</strong> — far earlier than most students expect. Missing this window means waiting a full year.','Superday invitations are sent with 3–5 days notice. If you haven\'t heard by mid-November, follow up with the recruiter — not the analyst.','Your GPA matters for banking (3.5+ is the soft floor at most BBs), but a strong story and referral can compensate.','Coffee chats do not directly influence hiring decisions at large banks, but they are how you get names to drop in interviews.'],
+    consulting:['BCG and Bain send interview invitations within <strong>2 weeks</strong> of resume submission. Silence past 3 weeks usually means you weren\'t selected — but you can ask.','The PEI (Personal Experience Interview) at McKinsey is weighted equally with the case. Most candidates under-prepare it.','Case competition wins significantly strengthen a consulting resume — find one to compete in before your application closes.','Most MBB campus recruiting is done through a handful of specific campus recruiters. Find who covers IU and introduce yourself.'],
+    tech:['Most Big Tech internship applications close in <strong>October–November</strong>, not spring. Apply before the queue fills up.','OA (online assessment) completion within 48 hours of receiving the link dramatically improves your standing in the queue.','Behavioral rounds at Google, Meta, and Amazon use specific frameworks — STAR at Amazon, Google\'s SOAR. Learn the format, not just the answers.','A GitHub with meaningful, documented projects matters. Recruiters do look at it.'],
+    finance:['PE firms almost never post open roles publicly. The hiring pipeline runs through IB analyst relationships — build these now.','Corporate finance rotational programs (GE, 3M, P&G) often extend full-time offers to 90%+ of rotational program participants.','The CFA Level 1 exam significantly differentiates candidates for buy-side roles, even as a junior. Consider sitting for it early.','FP&A roles often hire through LinkedIn — unlike IB, they use standard job boards. Apply actively.'],
+  };
+  return (tips[path]||tips.banking).slice(0,4);
+}
+
+function nextSteps(path){
+  const steps = {
+    banking:[{step:'Practice one HireVue question daily',detail:'Use a timer. 3 minutes per answer. Watch it back — most people are surprised how they look on camera.'},{step:'Lock in 2 more coffee chats this week',detail:'Target analysts at firms on your list. Alumni from IU Kelley are responsive on LinkedIn.'},{step:'Prepare your 3 technical answers cold',detail:'DCF, LBO basics, accretion/dilution. Say them out loud, not just in your head.'}],
+    consulting:[{step:'Complete 2 timed practice cases today',detail:'CaseFellas, RocketBlocks, or partner with a peer. Track your frameworks.'},{step:'Write your McKinsey PEI stories',detail:'3 stories: Leadership, Impact, Drive. Each in STAR format. Memorize the structure, not the words.'},{step:'Research one firm-specific talking point per firm',detail:'A recent project, engagement, or publication. Show you know more than their Wikipedia page.'}],
+    tech:[{step:'Solve 2 LeetCode mediums on arrays/strings',detail:'Focus on patterns: sliding window, two pointers, hash maps. These cover 60%+ of phone screens.'},{step:'Practice system design out loud',detail:'URL shortener, Instagram feed, rate limiter. Use STAR-D: Scale, Traffic, API, Resources, Database.'},{step:'Reach out to IU CS alumni at your target companies',detail:'A warm referral at Google or Meta can get your resume to the top of the pile.'}],
+    finance:[{step:'Finish your LBO model in Excel',detail:'If you can\'t build one from scratch in 90 minutes, keep practicing. It\'s expected.'},{step:'Apply to all open rotational programs',detail:'GE, P&G, 3M, Citi — these close early and have structured intake cycles.'},{step:'Network with 2 IB analysts this month',detail:'PE recruiting runs through IB. Plant those seeds now even though you\'re targeting corporate finance first.'}],
+  };
+  return (steps[path]||steps.banking);
+}
+
+function timeAllocation(path){
+  const alloc = {
+    banking:[{label:'Technical interview prep (DCF, LBO, accounting)',pct:35},{label:'Networking & coffee chats',pct:25},{label:'Application management & deadlines',pct:20},{label:'Behavioral prep (STAR stories)',pct:20}],
+    consulting:[{label:'Case practice (2 cases/day minimum)',pct:40},{label:'PEI story preparation',pct:20},{label:'Networking & coffee chats',pct:20},{label:'Application management',pct:20}],
+    tech:[{label:'LeetCode / coding practice',pct:40},{label:'System design preparation',pct:25},{label:'Behavioral interview prep',pct:20},{label:'Application management & networking',pct:15}],
+    finance:[{label:'Financial modeling (Excel)',pct:35},{label:'Application management',pct:25},{label:'Networking with IB analysts',pct:25},{label:'Technical prep (IRR, LBO, DCF)',pct:15}],
+  };
+  return (alloc[path]||alloc.banking);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// JOBS
+// ═══════════════════════════════════════════════════════════════
+function renderJobs(el){
+  el.innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div class="pill-toggle">
+      <button class="pt-opt active" id="jv-board" onclick="switchJobView('board',this)">Board</button>
+      <button class="pt-opt" id="jv-list" onclick="switchJobView('list',this)">List</button>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="openAddJob()">+ Add application</button>
+  </div>
+  <div id="job-view"></div>`;
+  renderKanban();
+}
+
+function renderKanban(){
+  const cols = ['Wishlist','Applied','Interview','Offer','Rejected'];
+  const colors = {Wishlist:'t-gray',Applied:'t-blue',Interview:'t-purple',Offer:'t-green',Rejected:'t-red'};
+  const jv = document.getElementById('job-view');
+  if(!jv) return;
+  jv.innerHTML = `<div style="overflow-x:auto"><div class="kanban">
+    ${cols.map(col=>`<div>
+      <div class="kanban-col-head">
+        <span class="tag ${colors[col]}">${col}</span>
+        <span class="count">${S.jobs.filter(j=>j.status===col).length}</span>
+      </div>
+      ${S.jobs.filter(j=>j.status===col).map(job=>`<div class="kanban-card" onclick="openJobDetail(${job.id})">
+        <h4>${job.company}</h4>
+        <p>${job.role}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <span class="tag t-${job.priority==='High'?'red':job.priority==='Medium'?'amber':'gray'}" style="font-size:10px">${job.priority}</span>
+          <span style="font-size:10px;color:var(--subtle)">${job.deadline}</span>
+        </div>
+        ${job.stage&&job.stage!=='Not started'?`<div style="margin-top:6px;font-size:10px;color:var(--blue);font-weight:500">${job.stage}</div>`:''}
+      </div>`).join('')}
+      <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-top:4px;border:1px dashed var(--border)" onclick="openAddJob('${col}')">+ Add</button>
+    </div>`).join('')}
+  </div></div>`;
+}
+
+function renderListView(){
+  const jv = document.getElementById('job-view');
+  if(!jv) return;
+  jv.innerHTML = `<div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Stage</th><th>Deadline</th><th>Priority</th><th></th></tr></thead>
+    <tbody>${S.jobs.map(j=>`<tr>
+      <td style="font-weight:500">${j.company}</td>
+      <td style="color:var(--muted)">${j.role}</td>
+      <td><span class="tag t-${j.status==='Offer'?'green':j.status==='Rejected'?'red':j.status==='Interview'?'blue':j.status==='Applied'?'gray':'amber'}">${j.status}</span></td>
+      <td style="font-size:12px;color:var(--muted)">${j.stage||'—'}</td>
+      <td style="font-size:12px">${j.deadline}</td>
+      <td><span class="tag t-${j.priority==='High'?'red':j.priority==='Medium'?'amber':'gray'}" style="font-size:10px">${j.priority}</span></td>
+      <td><button class="btn btn-ghost btn-sm" onclick="openJobDetail(${j.id})">View</button></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function switchJobView(v, btn){
+  document.querySelectorAll('.pt-opt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(v==='board') renderKanban(); else renderListView();
+}
+
+function openAddJob(status='Wishlist'){
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  openModal('Add Application',`
+    <div class="form-row"><label class="form-lbl">Company</label><input class="form-inp" id="aj-co" placeholder="e.g. Goldman Sachs"></div>
+    <div class="form-row"><label class="form-lbl">Role</label><input class="form-inp" id="aj-role" placeholder="e.g. Summer Analyst"></div>
+    <div class="form-r2">
+      <div class="form-row"><label class="form-lbl">Status</label><select class="form-sel" id="aj-st">${['Wishlist','Applied','Interview','Offer','Rejected'].map(s=>`<option${s===status?' selected':''}>${s}</option>`).join('')}</select></div>
+      <div class="form-row"><label class="form-lbl">Priority</label><select class="form-sel" id="aj-pri"><option>High</option><option>Medium</option><option>Low</option></select></div>
+    </div>
+    <div class="form-row"><label class="form-lbl">Deadline</label><input class="form-inp" id="aj-dl" placeholder="e.g. Nov 15"></div>
+    <div class="form-row"><label class="form-lbl">Notes</label><textarea class="form-inp" id="aj-notes" rows="2" placeholder="Referrals, requirements..."></textarea></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveJob()">Add Application</button>`);
+}
+
+function saveJob(){
+  const co = document.getElementById('aj-co').value.trim();
+  if(!co){alert('Please enter a company name.');return;}
+  S.jobs.push({id:Date.now(),company:co,role:document.getElementById('aj-role').value,status:document.getElementById('aj-st').value,priority:document.getElementById('aj-pri').value,deadline:document.getElementById('aj-dl').value,stage:'Not started',notes:document.getElementById('aj-notes').value});
+  closeModal(); nav('jobs');
+}
+
+function openJobDetail(id){
+  const j = S.jobs.find(x=>x.id===id);
+  if(!j) return;
+  openModal(j.company+' — '+j.role,`
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <span class="tag t-${j.status==='Offer'?'green':j.status==='Rejected'?'red':j.status==='Interview'?'blue':'gray'}">${j.status}</span>
+      <span class="tag t-${j.priority==='High'?'red':j.priority==='Medium'?'amber':'gray'}">${j.priority} priority</span>
+    </div>
+    <div style="font-size:13px;line-height:2;margin-bottom:16px">
+      <strong>Stage:</strong> ${j.stage||'Not started'}<br>
+      <strong>Deadline:</strong> ${j.deadline||'—'}<br>
+      <strong>Notes:</strong> ${j.notes||'—'}
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:14px">
+      <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px">UPDATE STATUS</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${['Wishlist','Applied','Interview','Offer','Rejected'].map(s=>`<button class="btn btn-sm ${s===j.status?'btn-primary':'btn-outline'}" onclick="updateJob(${j.id},'${s}')">${s}</button>`).join('')}
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm" onclick="closeModal();nav('email')">Draft outreach email →</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal();nav('interview')">Go to interview prep →</button>
+    </div>`,
+    `<button class="btn btn-outline" onclick="deleteJob(${j.id})">Remove</button><button class="btn btn-primary" onclick="closeModal()">Done</button>`);
+}
+
+function updateJob(id, status){
+  const j = S.jobs.find(x=>x.id===id);
+  if(j) j.status=status;
+  closeModal(); nav('jobs');
+}
+function deleteJob(id){
+  S.jobs = S.jobs.filter(x=>x.id!==id);
+  closeModal(); nav('jobs');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RESUME
+// ═══════════════════════════════════════════════════════════════
+function renderResume(el){
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  el.innerHTML = `<div class="g2">
+    <div>
+      <div class="card gap20">
+        <div class="card-title">📄 Resume bullet rewriter</div>
+        <div class="form-row"><label class="form-lbl">Target company/role</label><select class="form-sel" id="res-target">
+          ${S.jobs.filter(j=>j.status!=='Rejected').map(j=>`<option>${j.company} — ${j.role}</option>`).join('')}
+        </select></div>
+        <div class="form-row"><label class="form-lbl">Paste your bullet to rewrite</label><textarea class="form-inp" id="res-bullet" rows="3" placeholder="e.g. 'Led team project analyzing market opportunity...'"></textarea></div>
+        <button class="btn btn-primary" onclick="rewriteBullet()">Rewrite with AI →</button>
+        <div id="res-out" style="display:none;margin-top:14px">
+          <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:0.5px">AI-REWRITTEN VERSION</div>
+          <div style="background:var(--cream);padding:14px;border-radius:8px;font-size:13px;line-height:1.6" id="res-out-text"></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px" id="res-out-why"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">💡 ${cp.label} resume tips</div>
+        ${resumeTips(S.career_path).map(t=>`<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;display:flex;gap:8px"><span style="color:var(--cr)">✓</span>${t}</div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="card gap20">
+        <div class="card-title">✉ Cover letter generator</div>
+        <div class="form-row"><label class="form-lbl">Company & role</label><input class="form-inp" id="cl-co" placeholder="${S.jobs[0]?S.jobs[0].company+' — '+S.jobs[0].role:''}"></div>
+        <div class="form-row"><label class="form-lbl">Your #1 selling point</label><input class="form-inp" id="cl-point" placeholder="e.g. Led $10K investment fund at Kelley"></div>
+        <div class="form-row"><label class="form-lbl">Why this firm specifically?</label><textarea class="form-inp" id="cl-why" rows="2" placeholder="e.g. Their tech M&A advisory work, specific deal..."></textarea></div>
+        <button class="btn btn-primary" onclick="genCoverLetter()">Generate →</button>
+        <div id="cl-out" style="display:none;margin-top:14px">
+          <div style="background:var(--cream);padding:14px;border-radius:8px;font-size:12px;line-height:1.9;white-space:pre-wrap" id="cl-out-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function resumeTips(path){
+  const tips = {
+    banking:['GPA ≥3.5 should appear prominently — if below, leave it off','Finance coursework and relevant clubs (IU Investment Banking Club, etc.) signal commitment','Every bullet must have a $ amount, %, or team size — "managed a project" is not enough','Include any deal exposure, financial modeling, or M&A-adjacent work, even if academic'],
+    consulting:['Structured, impact-first bullets: "Led [action], resulting in [quantified outcome]"','Case competition experience is a strong differentiator — add it','Show cross-functional leadership: who did you influence without authority?','Highlight problem-solving, data analysis, and client-facing experiences'],
+    tech:['Technical skills section at the top — languages, frameworks, tools','Link to GitHub — but only if projects are documented and meaningful','Every project bullet should state: what you built, at what scale, with what impact','GPA matters less than portfolio and internship experience in tech'],
+    finance:['Financial modeling skills front and center — Excel, Python, Bloomberg if applicable','CFA progress (even Level 1 exam scheduled) is a strong signal for buy-side roles','Highlight analytical work: data modeling, financial analysis, investment research','Show progression in responsibility across roles, even academic ones'],
+  };
+  return (tips[path]||tips.banking);
+}
+
+function rewriteBullet(){
+  const bullet = document.getElementById('res-bullet').value.trim();
+  if(!bullet){document.getElementById('res-out-text').textContent='Please paste a bullet first.';document.getElementById('res-out').style.display='block';return;}
+  const cp = S.career_path;
+  const rewrites = {
+    banking:`"Directed cross-functional team of 6 analysts to build comprehensive sector analysis across 12 industries, surfacing $2.3M in undervalued equity opportunities and presenting findings to C-suite stakeholders, resulting in 18% portfolio reallocation."`,
+    consulting:`"Structured and led 4-person team through MECE market sizing analysis, developing data-driven recommendations adopted by senior leadership that reduced client operational costs by 18% — equivalent to $1.2M in annualized savings."`,
+    tech:`"Engineered Python-based data processing pipeline handling 10K+ daily records, reducing manual reporting overhead by 40% and enabling real-time executive dashboards used by 3 senior stakeholders across 2 teams."`,
+    finance:`"Built 3-statement LBO model in Excel to evaluate acquisition target, identifying 22% IRR at 6× entry multiple and 28% IRR through operational improvements — analysis adopted by investment committee for final due diligence."`,
+  };
+  const whys = {
+    banking:'Added: specific team size, dollar amount, % change, and stakeholder level. IB recruiters screen for quantification in every bullet.',
+    consulting:'Added: MECE framework reference, team size, client impact in dollars. Consulting recruiters look for structured thinking and impact measurement.',
+    tech:'Added: scale (10K+ records), specific % improvement, team scope. Tech interviewers want to see scale and technical specificity.',
+    finance:'Added: specific model type, entry multiple, IRR outputs. Finance roles reward technical precision and deal-stage exposure.',
+  };
+  document.getElementById('res-out-text').textContent = rewrites[cp]||rewrites.banking;
+  document.getElementById('res-out-why').textContent = '💡 '+( whys[cp]||whys.banking);
+  document.getElementById('res-out').style.display='block';
+}
+
+function genCoverLetter(){
+  const co = document.getElementById('cl-co').value || (S.jobs[0]?S.jobs[0].company+' — '+S.jobs[0].role:'[Company] — [Role]');
+  const point = document.getElementById('cl-point').value || 'my finance and leadership experience';
+  const why = document.getElementById('cl-why').value || 'your work in this space';
+  const name = S.user ? S.user.name : 'Your Name';
+  const letter = `Dear Hiring Manager,
+
+I am writing to express my strong interest in the ${co} position. As a student at Indiana University's Kelley School of Business, I have developed both the technical foundation and the strategic mindset that your team demands.
+
+What distinguishes my candidacy is ${point}. This experience required the same analytical rigor and communication discipline that ${co.split('—')[0].trim()} is known for, and it gave me real conviction that this work is what I want to pursue.
+
+I am specifically drawn to ${co.split('—')[0].trim()} because of ${why}. This isn't a generic interest — it reflects research into your specific team and a genuine belief that this is where I can contribute most.
+
+I would welcome the opportunity to discuss how my background fits your team's needs. Thank you for your time and consideration.
+
+Sincerely,
+${name}
+Indiana University · ${S.onboard_data.school||'Kelley School of Business'}`;
+  document.getElementById('cl-out-text').textContent = letter;
+  document.getElementById('cl-out').style.display = 'block';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NETWORK
+// ═══════════════════════════════════════════════════════════════
+function renderNetwork(el){
+  const followups = S.contacts.filter(c=>c.followup&&c.status==='Completed');
+  el.innerHTML = `
+  <div class="g2">
+    <div>
+      <div class="card gap20">
+        <div class="card-title">Your contacts<span>${S.contacts.length} total</span></div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+          <button class="btn btn-primary btn-sm" onclick="openAddContact()">+ Add contact</button>
+        </div>
+        ${S.contacts.map(c=>`<div class="contact-row">
+          <div class="contact-avatar">${c.name.split(' ').map(n=>n[0]).join('')}</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500">${c.name}</div>
+            <div style="font-size:11px;color:var(--muted)">${c.role} · ${c.company}</div>
+            ${c.notes?`<div style="font-size:11px;color:var(--subtle);margin-top:2px">${c.notes}</div>`:''}
+          </div>
+          <div style="text-align:right;flex-shrink:0;margin-left:12px">
+            <span class="tag t-${c.status==='Completed'?'green':c.status==='Scheduled'?'blue':'gray'}">${c.status}</span>
+            ${c.date?`<div style="font-size:10px;color:var(--subtle);margin-top:3px">${c.date}</div>`:''}
+            ${c.followup?`<div style="font-size:10px;color:var(--amber);font-weight:600;margin-top:2px">⚡ Follow-up needed</div>`:''}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="card gap20">
+        <div class="card-title">📊 Networking stats</div>
+        ${[{l:'Chats completed',v:S.contacts.filter(c=>c.status==='Completed').length},{l:'Scheduled',v:S.contacts.filter(c=>c.status==='Scheduled').length},{l:'Follow-ups due',v:followups.length},{l:'Cold outreach pending',v:S.contacts.filter(c=>c.status==='Pending').length}]
+          .map(s=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px"><span>${s.l}</span><strong style="color:var(--cr)">${s.v}</strong></div>`).join('')}
+      </div>
+      ${followups.length>0?`<div class="card" style="margin-top:16px">
+        <div class="card-title">⚡ Follow-ups due</div>
+        ${followups.map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)">
+          <div><div style="font-size:13px;font-weight:500">${c.name}</div><div style="font-size:11px;color:var(--muted)">${c.company} · Chat on ${c.date}</div></div>
+          <button class="btn btn-outline btn-sm" onclick="nav('email')">Draft →</button>
+        </div>`).join('')}
+      </div>`:''}
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">💡 Coffee chat playbook</div>
+        ${['Keep it to 20–25 minutes — always respect their time','Send a thank-you within 24 hours, always','Ask: "Is there one other person you\'d recommend I speak with?"','Follow up 2–3 months later to keep the relationship warm','Don\'t ask for a job — ask for perspective. Referrals come from relationships.']
+          .map(t=>`<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;display:flex;gap:8px"><span style="color:var(--cr)">→</span>${t}</div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function openAddContact(){
+  openModal('Add Contact',`
+    <div class="form-r2">
+      <div class="form-row"><label class="form-lbl">Name</label><input class="form-inp" id="nc-name" placeholder="Full name"></div>
+      <div class="form-row"><label class="form-lbl">Company</label><input class="form-inp" id="nc-co" placeholder="e.g. Goldman Sachs"></div>
+    </div>
+    <div class="form-row"><label class="form-lbl">Role / Title</label><input class="form-inp" id="nc-role" placeholder="e.g. Analyst"></div>
+    <div class="form-r2">
+      <div class="form-row"><label class="form-lbl">Status</label><select class="form-sel" id="nc-st"><option>Pending</option><option>Scheduled</option><option>Completed</option></select></div>
+      <div class="form-row"><label class="form-lbl">Date (if completed)</label><input class="form-inp" id="nc-date" placeholder="Oct 20"></div>
+    </div>
+    <div class="form-row"><label class="form-lbl">Notes from the conversation</label><textarea class="form-inp" id="nc-notes" rows="2" placeholder="Key takeaways, action items, follow-ups..."></textarea></div>`,
+    `<button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveContact()">Save Contact</button>`);
+}
+
+function saveContact(){
+  const name = document.getElementById('nc-name').value.trim();
+  if(!name){alert('Please enter a name.');return;}
+  const st = document.getElementById('nc-st').value;
+  S.contacts.push({id:Date.now(),name,company:document.getElementById('nc-co').value,role:document.getElementById('nc-role').value,status:st,date:document.getElementById('nc-date').value,followup:st==='Completed',notes:document.getElementById('nc-notes').value});
+  closeModal(); nav('network');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// EMAIL
+// ═══════════════════════════════════════════════════════════════
+function renderEmail(el){
+  el.innerHTML = `<div class="g2">
+    <div class="card">
+      <div class="card-title">✉ Email generator</div>
+      <div class="form-row"><label class="form-lbl">Email type</label>
+        <select class="form-sel" id="em-type" onchange="updateEmailPreview()">
+          <option value="cold">Cold outreach — coffee chat request</option>
+          <option value="followup">Post-chat thank you</option>
+          <option value="referral">Referral request</option>
+          <option value="status">Application status inquiry</option>
+          <option value="superday">Superday / interview thank you</option>
+        </select>
+      </div>
+      <div class="form-row"><label class="form-lbl">Recipient name</label><input class="form-inp" id="em-name" value="${S.contacts[0]?S.contacts[0].name:'Sarah Kim'}" oninput="updateEmailPreview()"></div>
+      <div class="form-row"><label class="form-lbl">Their company</label><input class="form-inp" id="em-co" value="${S.contacts[0]?S.contacts[0].company:S.jobs[0]?S.jobs[0].company:'Goldman Sachs'}" oninput="updateEmailPreview()"></div>
+      <div class="form-row"><label class="form-lbl">Role you're targeting</label><input class="form-inp" id="em-role" value="${S.jobs[0]?S.jobs[0].role:'Summer Analyst'}" oninput="updateEmailPreview()"></div>
+      <div class="form-row"><label class="form-lbl">Specific hook (something genuine about them or their work)</label>
+        <textarea class="form-inp" id="em-hook" rows="2" oninput="updateEmailPreview()" placeholder="e.g. 'your team's work on the Stripe IPO' or 'your BCG article on AI in healthcare'">${emailHook(S.career_path)}</textarea>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" onclick="copyEmail()">Copy email</button>
+        <button class="btn btn-outline" onclick="updateEmailPreview()">Refresh preview</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Email preview<span id="em-word-count"></span></div>
+      <div id="email-preview" style="background:var(--cream);padding:16px;border-radius:8px;font-size:12px;line-height:2;white-space:pre-wrap;min-height:360px;color:var(--dark)"></div>
+    </div>
+  </div>`;
+  updateEmailPreview();
+}
+
+function emailHook(path){
+  const hooks = {banking:"your team's role in the recent tech M&A wave and Goldman's coverage group structure",consulting:"your article on data-driven transformation in the healthcare sector",tech:"your team's work on Google's infrastructure reliability engineering",finance:"your perspective on PE value creation in portfolio company operations"};
+  return hooks[path]||hooks.banking;
+}
+
+function updateEmailPreview(){
+  const type = document.getElementById('em-type')?.value;
+  const name = document.getElementById('em-name')?.value||'[Name]';
+  const co = document.getElementById('em-co')?.value||'[Company]';
+  const role = document.getElementById('em-role')?.value||'[Role]';
+  const hook = document.getElementById('em-hook')?.value||'your work in this space';
+  const myname = S.user?.name||'[Your Name]';
+  const school = S.onboard_data?.school||'Kelley School of Business, Indiana University';
+  const major = S.onboard_data?.major||'Finance';
+  const year = S.onboard_data?.year||'Junior';
+  const emails = {
+    cold:`Subject: Coffee Chat Request — ${year} at ${school.split(',')[0]}\n\nHi ${name},\n\nI hope this message finds you well. My name is ${myname} — I'm a ${year.toLowerCase()} studying ${major} at ${school}, and I'm actively exploring a career in ${co.includes('McKinsey')||co.includes('BCG')||co.includes('Bain')?'management consulting':co.includes('Google')||co.includes('Meta')||co.includes('Microsoft')?'software engineering':'investment banking'}.\n\nI came across your profile and was genuinely drawn to ${hook}. I'd love to hear more about your path and any perspective you'd be willing to share with someone earlier in the journey.\n\nWould you be open to a 20-minute call at your convenience? I'm completely flexible and happy to work around your schedule.\n\nThank you so much for your time — I really appreciate it.\n\nBest,\n${myname}\n${school}\n[LinkedIn URL]`,
+    followup:`Subject: Thank you — and a quick note\n\nHi ${name},\n\nThank you so much for making time to speak with me. Our conversation gave me a much clearer picture of what the role at ${co} actually involves day-to-day, and I came away more motivated than ever.\n\nI especially appreciated your perspective on ${hook} — it's something I'll carry into my recruiting process.\n\nI'll keep you posted on how things progress, and please don't hesitate to reach out if I can ever be helpful in return.\n\nThank you again,\n${myname}`,
+    referral:`Subject: Following up — Referral for ${role} at ${co}\n\nHi ${name},\n\nI hope you've been well since we spoke. I wanted to follow up — I've submitted my application for the ${role} position at ${co} and remain very excited about the opportunity.\n\nOur conversation — particularly around ${hook} — made me even more certain this is the right fit. If you'd be willing to pass along my application or put in a word with the recruiting team, I would be incredibly grateful. Of course, I completely understand if that's not something you're comfortable with.\n\nEither way, I'm genuinely grateful for the time you've invested in me.\n\nBest,\n${myname}`,
+    status:`Subject: Application Status — ${role} at ${co}\n\nDear Recruiting Team,\n\nI hope you're doing well. I'm writing to follow up on my application for the ${role} position at ${co}, submitted on [date].\n\nI remain very excited about the opportunity and have continued to follow ${co}'s work — particularly ${hook}.\n\nI'd be grateful for any update on the status of my application. Thank you for your time.\n\nSincerely,\n${myname}\n${school}`,
+    superday:`Subject: Thank you — [Date] Interview at ${co}\n\nHi ${name},\n\nThank you so much for the time today. I genuinely enjoyed our conversation — especially your perspective on ${hook}.\n\nOur discussion reinforced my conviction that ${co} is exactly where I want to build my career. I left the interview more excited than when I walked in.\n\nI look forward to hearing about the next steps, and I hope to have the opportunity to contribute to your team.\n\nWith appreciation,\n${myname}`,
+  };
+  const preview = document.getElementById('email-preview');
+  const wc = document.getElementById('em-word-count');
+  if(preview && type){
+    const text = emails[type]||'';
+    preview.textContent = text;
+    if(wc) wc.textContent = text.split(/\s+/).filter(Boolean).length+' words';
+  }
+}
+function copyEmail(){
+  const text = document.getElementById('email-preview')?.textContent;
+  if(text) navigator.clipboard?.writeText(text).then(()=>alert('Copied!')).catch(()=>alert('Select the text and copy manually.'));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INTERVIEW
+// ═══════════════════════════════════════════════════════════════
+function renderInterview(el){
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  const q = cp.interviewQs[S.interview_q];
+  el.innerHTML = `<div class="g2">
+    <div>
+      <div class="card gap20">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div class="card-title" style="margin:0">Interview practice — ${cp.label}</div>
+          <span style="font-size:12px;color:var(--muted)">Q${S.interview_q+1} / ${cp.interviewQs.length}</span>
+        </div>
+        <div style="background:var(--cream);border-radius:10px;padding:18px;margin-bottom:14px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--cr);margin-bottom:8px">${q.competency.toUpperCase()}</div>
+          <div style="font-size:15px;font-weight:500;line-height:1.5;color:var(--dark)">${q.q}</div>
+        </div>
+        <div style="background:#FFF8E1;border:1px solid #FFE082;border-radius:8px;padding:12px;font-size:12px;color:#5D4037;margin-bottom:14px">
+          <strong>💡 Coaching tip:</strong> ${q.tip}
+        </div>
+        <div class="form-row"><label class="form-lbl">Your answer (write it out — this is deliberate practice)</label>
+          <textarea class="form-inp" id="iv-ans" rows="6" placeholder="Use the framework recommended above. Write as if speaking — then say it aloud after writing."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn btn-primary" onclick="getInterviewFeedback()">Get feedback →</button>
+          <button class="btn btn-outline" onclick="nextInterviewQ()">Next question</button>
+        </div>
+        <div id="iv-fb" style="display:none;margin-top:16px">
+          <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:0.5px">AI FEEDBACK</div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px;font-size:13px;color:var(--text);line-height:1.7" id="iv-fb-text"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card gap20">
+        <div class="card-title">All questions<span>${cp.label}</span></div>
+        ${cp.interviewQs.map((q2,i)=>`<div style="padding:9px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;cursor:pointer" onclick="setInterviewQ(${i})">
+          <span class="tag t-${i===S.interview_q?'cr':'gray'}" style="flex-shrink:0;font-size:10px">Q${i+1}</span>
+          <span style="font-size:12px;color:${i===S.interview_q?'var(--cr)':'var(--text)'};font-weight:${i===S.interview_q?'500':'400'}">${q2.q.substring(0,55)}...</span>
+        </div>`).join('')}
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">🏆 Prep score</div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="score-ring">72</div>
+          <div>
+            <div style="font-size:13px;font-weight:500;margin-bottom:4px">Strong structure, needs more specificity</div>
+            <div style="font-size:11px;color:var(--muted)">Your STAR format is solid. Weak point: quantification. Add at least one metric to every answer.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">📖 Framework library</div>
+        ${interviewFrameworks(S.career_path).map(f=>`<div style="padding:8px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:12px;font-weight:600;color:var(--dark)">${f.name}</div>
+          <div style="font-size:11px;color:var(--muted)">${f.desc}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function interviewFrameworks(path){
+  const fw = {
+    banking:[{name:'DCF walk-through',desc:'Revenue → EBIT → NOPAT → FCF → Discount at WACC → Terminal Value → EV → Equity Value'},{name:'Accretion/dilution',desc:'EPS of combined entity vs. acquirer standalone. Accretive if combined EPS > acquirer EPS.'},{name:'LBO returns levers',desc:'EBITDA growth + multiple expansion + debt paydown = equity value creation'}],
+    consulting:[{name:'Profitability framework',desc:'Profits = Revenue – Costs → drill into revenue (price × volume) then cost (fixed vs. variable)'},{name:'Market entry',desc:'Market attractiveness → competitive position → entry strategy → risks'},{name:'MECE',desc:'Mutually Exclusive, Collectively Exhaustive — no overlaps, no gaps in your structure'}],
+    tech:[{name:'STAR (behavioral)',desc:'Situation → Task → Action → Result. Keep S+T brief; spend 70% on A+R'},{name:'System design: SCALE',desc:'Scale → Components → API → Load balancing → Edge cases'},{name:'Product sense',desc:'User → Problem → Solutions → Prioritize → Metrics'}],
+    finance:[{name:'IRR vs NPV',desc:'NPV = absolute value today. IRR = % return assuming reinvestment at same rate. Use NPV for decisions.'},{name:'LBO value creation',desc:'Operational improvement + financial engineering (leverage) + multiple expansion'},{name:'Comparable company analysis',desc:'Select comps → Spread multiples (EV/EBITDA, P/E) → Apply to target → Triangulate with DCF'}],
+  };
+  return (fw[path]||fw.banking);
+}
+
+function getInterviewFeedback(){
+  const ans = document.getElementById('iv-ans')?.value?.trim();
+  if(!ans){document.getElementById('iv-fb-text').textContent='Please write your answer first.';document.getElementById('iv-fb').style.display='block';return;}
+  const fbs = [
+    `Good structure — you set the Situation clearly. Two things to sharpen:\n\n1. Your Action section is strong, but underspecified. "I led the analysis" needs to become "I built a 3-tab Excel model that analyzed X and surfaced Y finding."\n\n2. Your Result is vague — "it went well" is never enough. Add a metric: $X impact, Y% improvement, Z timeline. If you don't have one, estimate and say so.\n\nOverall score for this answer: 6/10. It has all the ingredients; now quantify and compress.`,
+    `Strong opening — you got into the substance quickly. But I notice two issues:\n\n1. You spent ~40% of your answer on setup. Recruiters are time-constrained. Lead with the impact, then provide context.\n\n2. Your individual contribution is unclear. "The team achieved X" — what did YOU specifically do? Recruiters want to hire you, not your team.\n\nPractice saying: "My specific contribution was ___." If you can't fill in that blank, your story needs reworking.`,
+    `The story is compelling. The structure is clear. But this answer runs about 30 seconds too long when spoken. Trim the context setup by half — they don't need the backstory, they need your judgment.\n\nAlso: your "Result" doesn't include what you learned. This question is testing self-awareness. End with: "What I'd do differently is ___." That's what separates candidates.`,
+  ];
+  document.getElementById('iv-fb-text').textContent = fbs[S.interview_q % fbs.length];
+  document.getElementById('iv-fb').style.display = 'block';
+}
+
+function nextInterviewQ(){
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  S.interview_q = (S.interview_q + 1) % cp.interviewQs.length;
+  nav('interview');
+}
+function setInterviewQ(i){ S.interview_q = i; nav('interview'); }
+
+// ═══════════════════════════════════════════════════════════════
+// PROGRAMS
+// ═══════════════════════════════════════════════════════════════
+function renderPrograms(el){
+  let filtered = [...S.programs];
+  el.innerHTML = `
+  <div style="margin-bottom:14px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px">Diversity programs and early talent pipelines — curated and ranked by fit to your career path and profile.</div>
+    <div class="tabs" id="prog-tabs">
+      <button class="tab-btn active" onclick="filterProgs('All',this)">All (${S.programs.length})</button>
+      <button class="tab-btn" onclick="filterProgs('Diversity',this)">Diversity</button>
+      <button class="tab-btn" onclick="filterProgs('Early Talent',this)">Early Talent</button>
+      <button class="tab-btn" onclick="filterProgs('Competition',this)">Competitions</button>
+    </div>
+    <div class="g2" id="prog-grid">${renderProgCards(S.programs)}</div>
+  </div>`;
+}
+
+function renderProgCards(progs){
+  if(!progs.length) return `<div class="empty"><div class="empty-icon">🔍</div><p>No programs in this category yet.</p></div>`;
+  return progs.map(p=>`<div class="card" style="position:relative">
+    <div style="position:absolute;top:14px;right:14px"><span class="tag t-${p.fit>=90?'green':p.fit>=80?'blue':'gray'}">${p.fit}% fit</span></div>
+    <div style="margin-bottom:12px">
+      <div style="font-size:14px;font-weight:600;color:var(--dark);margin-bottom:4px;padding-right:60px">${p.name}</div>
+      <span class="tag t-${p.type==='Diversity'?'purple':p.type==='Early Talent'?'blue':'amber'}" style="font-size:11px">${p.type}</span>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">👥 ${p.target}</div>
+    <div style="font-size:12px;color:var(--amber);font-weight:500;margin-bottom:14px">⏰ Deadline: ${p.deadline}</div>
+    <button class="btn btn-sm ${p.status==='Applied'?'btn-outline':'btn-primary'}" onclick="markApplied(${p.id})">${p.status==='Applied'?'✓ Applied':'Apply now'}</button>
+  </div>`).join('');
+}
+
+function filterProgs(type, btn){
+  document.querySelectorAll('#prog-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = type==='All' ? S.programs : S.programs.filter(p=>p.type===type);
+  document.getElementById('prog-grid').innerHTML = renderProgCards(filtered);
+}
+
+function markApplied(id){
+  const p = S.programs.find(x=>x.id===id);
+  if(p) p.status = p.status==='Applied'?'Apply':'Applied';
+  nav('programs');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CHECK-IN
+// ═══════════════════════════════════════════════════════════════
+function renderCheckin(el){
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  el.innerHTML = `<div class="g2">
+    <div class="card">
+      <div class="card-title">♡ Bi-weekly well-being check-in</div>
+      <div style="background:var(--cream);border-radius:8px;padding:12px;font-size:12px;color:var(--muted);margin-bottom:18px;line-height:1.6">
+        This is private, low-pressure, and judgment-free. Pathway uses your responses to adjust recommendations — not to evaluate you. You can skip any question.
+      </div>
+      ${[
+        {id:'q-stress',q:'How stressed are you about recruiting right now?',opts:[['😰','Very stressed'],['😟','Stressed'],['😐','Managing'],['🙂','Okay'],['😌','Calm']]},
+        {id:'q-sleep',q:'How has your sleep been this week?',opts:[['😴','Terrible'],['🥱','Poor'],['😑','Okay'],['😊','Good'],['🌟','Great']]},
+        {id:'q-conf',q:'How confident are you about your recruiting progress?',opts:[['😞','Not confident'],['😕','Uncertain'],['🤔','Somewhat'],['💪','Confident'],['🚀','Very confident']]},
+      ].map(row=>`<div style="margin-bottom:20px">
+        <div style="font-size:13px;font-weight:500;margin-bottom:10px">${row.q}</div>
+        <div class="mood-row">
+          ${row.opts.map((o,i)=>`<div class="mood-btn" id="${row.id}-${i}" onclick="setMood('${row.id}',${i},this)"><span class="mood-emoji">${o[0]}</span>${o[1]}</div>`).join('')}
+        </div>
+      </div>`).join('')}
+      <div class="form-row">
+        <label class="form-lbl">Anything specific on your mind? (optional)</label>
+        <textarea class="form-inp" id="ci-notes" rows="3" placeholder="e.g. Feeling nervous about an upcoming interview, balancing classes and recruiting..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:4px" onclick="submitCheckin()">Submit check-in →</button>
+      <div id="ci-result" style="display:none;margin-top:16px;background:var(--cream);border-radius:10px;padding:16px;font-size:13px;line-height:1.7"></div>
+    </div>
+    <div>
+      <div class="card gap20">
+        <div class="card-title">📈 Your well-being over time</div>
+        ${S.checkins.length===0?`<div class="empty"><div class="empty-icon">📊</div><p>Your first check-in will appear here. Complete one to start tracking.</p></div>`:
+          S.checkins.map(c=>`<div style="padding:12px 0;border-bottom:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:500;margin-bottom:8px">${c.date}</div>
+            ${[{l:'Stress',v:c.stress,inv:true},{l:'Sleep',v:c.sleep},{l:'Confidence',v:c.conf}].map(m=>`<div style="margin-bottom:6px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${m.l}</span><span>${m.v}/5</span></div>
+              <div class="pbar"><div class="pfill" style="width:${m.v*20}%;background:${m.inv&&m.v>=4?'#DC2626':m.v<=2?'#059669':'var(--cr)'}"></div></div>
+            </div>`).join('')}
+          </div>`).join('')}
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">🏫 IU campus resources</div>
+        ${[
+          {n:'CAPS — Counseling & Psychological Services',d:'Individual & group therapy, crisis support',l:'Free for IU students · (812) 855-5711'},
+          {n:'Kelley Peer Mentoring',d:'1-on-1 with upperclassmen in your track',l:'Sign up via Handshake'},
+          {n:'IU First-Gen Student Support',d:'Community, workshops, professional development',l:'IU Union Room 136'},
+          {n:'Jacobs Career Services',d:'Resume reviews, mock interviews, career counseling',l:'BU 2000, walk-ins Mon–Fri'},
+        ].map(r=>`<div style="padding:9px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:13px;font-weight:500">${r.n}</div>
+          <div style="font-size:11px;color:var(--muted)">${r.d}</div>
+          <div style="font-size:11px;color:var(--blue)">${r.l}</div>
+        </div>`).join('')}
+        <div style="margin-top:12px;background:#FFF0F0;border-left:4px solid var(--cr);padding:12px;border-radius:4px;font-size:12px">
+          <strong>If you're in crisis:</strong> CAPS 24/7 crisis line: <strong>(812) 855-5711</strong>. You are not alone.
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function setMood(id, val, el){
+  document.querySelectorAll(`[id^="${id}-"]`).forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function submitCheckin(){
+  const stressEl = document.querySelector('[id^="q-stress-"].sel');
+  const stressVal = stressEl ? parseInt(stressEl.id.split('-')[2]) : 2;
+  S.last_stress = 5 - stressVal;
+  S.checkins.unshift({date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),stress:5-stressVal,sleep:3,conf:3});
+  const notes = document.getElementById('ci-notes')?.value;
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  const msgs = {
+    0:`It sounds like you're carrying a lot right now. That's real, and it makes sense given where you are in the recruiting cycle. One thing at a time: ${cp.stress_tips[1]}`,
+    1:`You're stressed but managing — which is actually a healthy place to recruit from. Your pipeline is active. ${cp.stress_tips[0]}`,
+    2:`You're in a balanced state. This is the ideal recruiting mindset — engaged without being overwhelmed. Keep your momentum going.`,
+    3:`You're feeling good — use this energy. High confidence periods are when the best outreach emails get sent. Draft 3 more coffee chat requests this week.`,
+    4:`Excellent. Channel this confidence into your hardest upcoming challenge. Schedule your next mock interview today while you're feeling strong.`,
+  };
+  document.getElementById('ci-result').innerHTML = `<strong>Thank you for checking in.</strong><br><br>${msgs[stressVal]||msgs[2]}${notes?`<br><br><em>You mentioned: "${notes}"</em> — if this is weighing on you, Pathway has connected you with campus resources above. You don't have to navigate this alone.`:''}`;
+  document.getElementById('ci-result').style.display = 'block';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SUPPORT (AI COMPANION)
+// ═══════════════════════════════════════════════════════════════
+function renderSupport(el){
+  el.innerHTML = `<div class="g2">
+    <div class="card" style="display:flex;flex-direction:column">
+      <div style="background:var(--cream);border-radius:8px;padding:11px 14px;font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5">
+        <strong>A note:</strong> I'm here to support you and help you think things through — not to replace a therapist. If you're in crisis, please contact CAPS at <strong>(812) 855-5711</strong>.
+      </div>
+      <div class="chat-area" id="chat-area">
+        ${S.chat.map(renderChatMsg).join('')}
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chat-inp" placeholder="Tell me what's on your mind..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+    <div>
+      <div class="card gap20">
+        <div class="card-title">Things students talk about</div>
+        ${["I got rejected and I feel crushed","I feel behind compared to everyone else","I don't have a network and don't know where to start","How do I deal with interview anxiety?","I'm not sure I even want this anymore","I'm exhausted from balancing classes and recruiting"].map(q=>`
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer;color:var(--cr)" onclick="quickChat('${q.replace(/'/g,'\\\'')}')">${q}</div>`).join('')}
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">🌱 A note to keep</div>
+        <div style="font-family:'Playfair Display',serif;font-size:17px;color:var(--cr);font-style:italic;line-height:1.6;margin-bottom:12px">"Rejection is information, not a verdict."</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">Every offer you will ever receive came after at least one rejection somewhere else. The students who succeed in recruiting are not the ones who never get rejected — they're the ones who keep going after they do.</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderChatMsg(m){
+  const initials = m.role==='ai' ? 'P' : (S.user?.initials||'ME');
+  return `<div class="chat-msg ${m.role==='ai'?'ai':'me'}">
+    <div class="chat-av">${initials}</div>
+    <div class="chat-bubble">${m.text}</div>
+  </div>`;
+}
+
+function quickChat(text){
+  document.getElementById('chat-inp').value = text;
+  sendChat();
+}
+
+function sendChat(){
+  const inp = document.getElementById('chat-inp');
+  if(!inp||!inp.value.trim()) return;
+  const msg = inp.value.trim();
+  S.chat.push({role:'me',text:msg});
+  inp.value = '';
+  updateChatUI();
+  setTimeout(()=>{
+    S.chat.push({role:'ai',text:getAIReply(msg)});
+    updateChatUI();
+  }, 700);
+}
+
+function updateChatUI(){
+  const area = document.getElementById('chat-area');
+  if(area){ area.innerHTML = S.chat.map(renderChatMsg).join(''); area.scrollTop=area.scrollHeight; }
+}
+
+function getAIReply(msg){
+  const low = msg.toLowerCase();
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  if(low.match(/reject|rejected|didn't get/)) return "I'm really sorry. Getting rejected — especially from somewhere you worked hard to reach — genuinely stings. Can I ask: was this one you were counting on specifically, or one of many in your pipeline?\n\nEither way, this doesn't define what happens next. What would be most helpful right now — talking through what you could do differently, or just sitting with it for a moment?";
+  if(low.match(/behind|everyone else|compare/)) return `Feeling behind is one of the most common things I hear from recruiting students — and almost always, the comparison is to the most visible person in the room, not the average.\n\nHere's the honest question: compared to what, exactly? Your ${cp.label} timeline has specific checkpoints. Let's look at where you actually are versus where you need to be, not where it feels like you "should" be.`;
+  if(low.match(/network|don't know anyone|cold/)) return "Starting from zero feels paralyzing, but the truth is most people respond to a genuine, specific cold message. The trick is personalization — not volume.\n\nLet me ask: is there one firm and one person you'd genuinely want to talk to? Let's start there and build your first outreach together. You can draft it in the Email Generator.";
+  if(low.match(/anxi|nervous|scared|worried/)) return `Anxiety before high-stakes moments is your nervous system doing its job. It's not a signal that something is wrong — it's a signal that you care.\n\nThat said, there's a difference between productive tension and paralyzing fear. What part of this is making you most anxious? The ${cp.label.includes('consult')?'case interview':'technical questions'}? The behavioral stories? The uncertainty of waiting? Let's name it.`;
+  if(low.match(/tired|exhausted|burnout|done/)) return "Exhaustion during recruiting season is real, and it's worth taking seriously. This is a long process and burning out early does more damage than taking a single day off.\n\nOne question: when did you last do something completely unrelated to recruiting? Not for hours — even 20 minutes of real rest can shift your state. What does that look like for you?";
+  if(low.match(/want|anymore|worth it/)) return "That's an important question, and I'm glad you're asking it — it means you're being honest with yourself.\n\nThere's a difference between not wanting *this specific path* and not wanting *the process*. The process is genuinely hard for almost everyone. But if you're questioning the path itself, that's worth sitting with.\n\nWhat made you choose "+cp.label+" in the first place? Is that reason still true?";
+  return `That makes sense. It sounds like a lot to carry at once.\n\nTell me more — what's the specific thing that's weighing on you most right now? Sometimes naming it precisely makes it feel more manageable.`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ACADEMIC
+// ═══════════════════════════════════════════════════════════════
+function renderAcademic(el){
+  const cp = CAREER_PATHS[S.career_path]||CAREER_PATHS.banking;
+  el.innerHTML = `<div class="g2">
+    <div>
+      <div class="card gap20">
+        <div class="card-title">🎓 Degree progress</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:14px">${S.onboard_data.school||'Kelley School of Business'} · ${S.onboard_data.major||'Finance'} · Expected May 2026</div>
+        ${[{cat:'Major requirements',done:42,total:60},{cat:'Core business',done:24,total:30},{cat:'Electives',done:18,total:24},{cat:'General education',done:30,total:36}].map(r=>`<div style="margin-bottom:12px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${r.cat}</span><span style="color:var(--muted)">${r.done}/${r.total} credits</span></div>
+          <div class="pbar"><div class="pfill" style="width:${Math.round(r.done/r.total*100)}%"></div></div>
+        </div>`).join('')}
+        <div style="background:var(--cream);padding:12px;border-radius:8px;font-size:13px;display:flex;gap:16px">
+          <span><strong>GPA:</strong> 3.62</span>
+          <span><strong>Credits:</strong> 114/120</span>
+          <span><strong>On track:</strong> <span style="color:var(--green)">✓ Yes</span></span>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">📚 Recommended courses for ${cp.label}</div>
+        ${cp.courses.map(c=>`<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)">
+          <div>
+            <div style="font-size:13px;font-weight:500">${c.name}</div>
+            <div style="font-size:11px;color:var(--muted)">${c.code} · ${c.relevance}</div>
+          </div>
+          ${c.rec?`<span class="tag t-cr" style="flex-shrink:0;margin-left:10px">Recommended</span>`:''}
+        </div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="card gap20">
+        <div class="card-title">🗺 4-year career roadmap for ${cp.label}</div>
+        ${fourYearPlan(S.career_path).map((y,i)=>`<div style="display:flex;gap:12px;padding:10px 0;border-bottom:${i<3?'1px solid var(--border)':'none'}">
+          <div style="display:flex;flex-direction:column;align-items:center">
+            <div style="width:12px;height:12px;border-radius:50%;background:${y.done?'var(--cr)':'var(--border)'};border:${!y.done?'2px solid var(--cr)':'none'};margin-top:3px;flex-shrink:0"></div>
+            ${i<3?`<div style="width:2px;background:var(--border);flex:1;min-height:16px;margin:4px 0"></div>`:''}
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+              <strong style="font-size:13px">${y.year}</strong>
+              <span class="tag t-${y.done?'green':'gray'}" style="font-size:10px">${y.done?'Complete':'Upcoming'}</span>
+            </div>
+            <div style="font-size:12px;color:var(--cr);margin-bottom:4px;font-weight:500">${y.focus}</div>
+            ${y.tasks.map(t=>`<div style="font-size:11px;color:var(--muted)">· ${t}</div>`).join('')}
+          </div>
+        </div>`).join('')}
+      </div>
+      ${(S.onboard_data.visa==='yes')?`<div class="card" style="margin-top:16px">
+        <div class="card-title">🌐 Visa & sponsorship guidance</div>
+        <div style="font-size:13px;line-height:1.8">
+          ${visaTips(S.career_path).map(t=>`<div style="padding:7px 0;border-bottom:1px solid var(--border)">✓ ${t}</div>`).join('')}
+        </div>
+      </div>`:
+      `<div class="card" style="margin-top:16px">
+        <div class="card-title">🏆 Skill-building plan for ${cp.label}</div>
+        ${cp.skills.map((s,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+          <div>
+            <div style="font-size:13px;font-weight:500">${s}</div>
+            <div style="font-size:11px;color:var(--muted)">Priority skill for ${cp.label} recruiting</div>
+          </div>
+          <div class="pbar" style="width:80px"><div class="pfill" style="width:${[90,70,60,50,45][i]||60}%"></div></div>
+        </div>`).join('')}
+      </div>`}
+    </div>
+  </div>`;
+}
+
+function fourYearPlan(path){
+  const plans = {
+    banking:[
+      {year:'Year 1–2',focus:'Explore & build foundation',tasks:['Take Finance 101, Accounting','Join Kelley IB Club','Attend firm presentations early'],done:true},
+      {year:'Year 2–3 (Now)',focus:'Recruit for junior summer internship',tasks:['Apply to BB & boutique banks (closes Oct–Nov)','Lock in 5+ coffee chats','Complete HireVue preparation'],done:false},
+      {year:'Year 3',focus:'Convert internship to return offer',tasks:['Excel in summer analyst role','Get strong performance reviews','Build your analyst network'],done:false},
+      {year:'Year 4',focus:'Full-time transition',tasks:['Accept return offer or FT recruit','Consider PE recruiting (if interested)','Mentor first-year students'],done:false},
+    ],
+    consulting:[
+      {year:'Year 1–2',focus:'Build analytical foundation',tasks:['Take data analytics, econ, strategy courses','Find a case partner and practice early','Join Kelley Consulting Club'],done:true},
+      {year:'Year 2–3 (Now)',focus:'MBB & T2 recruiting',tasks:['Submit applications (close Sep–Oct)','Practice 2 cases daily','Do PEI story preparation'],done:false},
+      {year:'Year 3',focus:'Convert to return offer',tasks:['Deliver excellent project work','Build practice area expertise','Expand your internal network'],done:false},
+      {year:'Year 4',focus:'Full-time start & long-term path',tasks:['Choose MBA path or stay at firm','Consider industry specialization','Network for post-consulting options'],done:false},
+    ],
+    tech:[
+      {year:'Year 1–2',focus:'Build technical skills',tasks:['Take CS/data courses','Contribute to GitHub projects','Do your first hackathon'],done:true},
+      {year:'Year 2–3 (Now)',focus:'Big Tech internship recruiting',tasks:['LeetCode daily (mediums)',  'Apply Oct–Nov before queues fill','Build projects to show in interviews'],done:false},
+      {year:'Year 3',focus:'Internship performance',tasks:['Deliver strong project outcomes','Network with full-time engineers','Aim for return offer'],done:false},
+      {year:'Year 4',focus:'Full-time & specialization',tasks:['Accept FT or recruit for other firms','Choose SWE vs PM vs data track','Consider grad school vs industry'],done:false},
+    ],
+    finance:[
+      {year:'Year 1–2',focus:'Financial modeling foundation',tasks:['Take finance, accounting courses','Build Excel modeling skills','Get Bloomberg certification'],done:true},
+      {year:'Year 2–3 (Now)',focus:'IB & rotational program recruiting',tasks:['Apply to F500 rotational programs (Oct–Nov)','Network with IB analysts for PE path','Start CFA Level 1 prep'],done:false},
+      {year:'Year 3',focus:'Internship to offer',tasks:['Strong performance in internship','Develop relationships with senior team','Decide: IB → PE or corporate finance track'],done:false},
+      {year:'Year 4',focus:'Career path commitment',tasks:['PE recruiting (if IB track)','Consider CFA Level 2','Build investment thesis if going buy-side'],done:false},
+    ],
+  };
+  return (plans[path]||plans.banking);
+}
+
+function visaTips(path){
+  const tips = {
+    banking:['Goldman Sachs, JPMorgan, Morgan Stanley, Citi all sponsor H1B for strong performers','Filter Handshake and LinkedIn jobs by "visa sponsorship available" before applying','Flag your OPT eligibility in interviews if asked — be direct and confident','CPT during your penultimate year internship is often more accessible than post-grad H1B'],
+    consulting:['McKinsey, BCG, and Bain all have strong H1B sponsorship tracks for full-time hires','Confirm OPT/CPT timelines with IU International Student Services before accepting offers','Consulting firms often have longer lead times before needing H1B — plan your timeline carefully'],
+    tech:['Big Tech (Google, Meta, Microsoft, Amazon) are among the largest H1B sponsors in the US','Apply for STEM OPT extension (up to 3 years) immediately after graduation','Many tech companies have dedicated international student recruiting tracks — ask recruiters directly'],
+    finance:['PE firms are smaller and H1B sponsorship varies — confirm before advanced stages of interviews','Large F500 corporate finance programs (GE, P&G, 3M) have well-established H1B pipelines','CFA sponsorship can sometimes be negotiated as part of the compensation package'],
+  };
+  return (tips[path]||tips.banking);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MODAL & UTILITIES
+// ═══════════════════════════════════════════════════════════════
+function openModal(title, body, foot){
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal-foot').innerHTML = foot||'';
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal-bg').classList.remove('open'); }
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showNotifs(){
+  openModal('Notifications',`
+    ${[{icon:'⏰',text:'Google phone screen in 7 days — LeetCode prep recommended',time:'Just now',cr:true},
+       {icon:'⚡',text:'Follow-up email due for Sarah Kim (Goldman Sachs)',time:'2 hours ago',cr:true},
+       {icon:'📅',text:'McKinsey Round 1 interview in 10 days',time:'Yesterday',cr:false},
+       {icon:'🌟',text:'Goldman Sachs Possibilities Summit deadline in 5 days',time:'2 days ago',cr:false},
+    ].map(n=>`<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:20px">${n.icon}</span>
+      <div style="flex:1">
+        <div style="font-size:13px;${n.cr?'font-weight:500;color:var(--dark)':'color:var(--muted)'}">${n.text}</div>
+        <div style="font-size:11px;color:var(--subtle);margin-top:2px">${n.time}</div>
+      </div>
+    </div>`).join('')}`,
+    `<button class="btn btn-primary" onclick="closeModal()">Done</button>`);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+// Check for returning user
+const saved = localStorage.getItem('pathway_career_last');
+if(saved){
+  // show landing, user must still click sign in
+}
+</script>
+</body>
+</html>
